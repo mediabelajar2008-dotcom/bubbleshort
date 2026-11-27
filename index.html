@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-    <title>Modul Pembelajaran Interaktif Bubble Sort PTIK</title>
-    <meta name="description" content="Modul pembelajaran multimedia interaktif algoritma pengurutan Bubble Sort dengan visualisasi langkah demi langkah, simulasi hands-on, kuis adaptif, dan Learning Analytics Dashboard." />
+    <title>Modul Pembelajaran Interaktif Bubble Sort — Learning Analytics</title>
+    <meta name="description" content="Modul pembelajaran multimedia interaktif algoritma Bubble Sort dengan visualisasi, simulasi, kuis, dan Learning Analytics." />
     <meta property="og:title" content="Modul Pembelajaran Interaktif Bubble Sort PTIK" />
-    <meta property="og:description" content="Modul pembelajaran multimedia interaktif algoritma pengurutan Bubble Sort dengan Learning Analytics Dashboard." />
+    <meta property="og:description" content="Modul pembelajaran multimedia interaktif algoritma Bubble Sort dengan visualisasi, simulasi, kuis, dan Learning Analytics." />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,8 +25,8 @@
           <span>Simulasi BubbleSort</span>
         </button>
 
-        <!-- Desktop Navigation -->
-        <nav class="hidden lg:flex items-center gap-6 text-sm font-medium">
+        <!-- Desktop Navigation (Clean text links, no boxes/borders) -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium">
           <button data-nav-target="1" class="nav-screen-btn py-1 text-sky-400 font-semibold relative transition-colors">
             <span>Pembuka</span>
             <span class="nav-active-indicator absolute -bottom-1 left-0 right-0 h-0.5 bg-sky-400 rounded-full"></span>
@@ -51,10 +51,6 @@
             <span>Kuis & Evaluasi</span>
             <span class="nav-active-indicator hidden absolute -bottom-1 left-0 right-0 h-0.5 bg-sky-400 rounded-full"></span>
           </button>
-          <button data-nav-target="7" class="nav-screen-btn py-1 text-slate-400 hover:text-white relative transition-colors flex items-center gap-1.5">
-            <span>Dashboard Analytics</span>
-            <span class="nav-active-indicator hidden absolute -bottom-1 left-0 right-0 h-0.5 bg-sky-400 rounded-full"></span>
-          </button>
         </nav>
 
         <!-- Right Action Items (Progress, Sound, Reset) -->
@@ -63,9 +59,9 @@
           <div class="flex items-center gap-2 text-xs text-slate-400">
             <span class="hidden sm:inline">Progres</span>
             <div class="w-14 sm:w-20 h-1.5 bg-slate-800 rounded-full overflow-hidden">
-              <div id="top-progress-bar" class="h-full bg-sky-400 transition-all duration-300 rounded-full" style="width: 0%"></div>
+              <div id="top-progress-bar" class="h-full bg-sky-400 transition-all duration-300 rounded-full" style="width: 25%"></div>
             </div>
-            <span id="top-progress-text" class="font-mono text-slate-200 tabular-nums text-xs">0%</span>
+            <span id="top-progress-text" class="font-mono text-slate-200 tabular-nums text-xs">25%</span>
           </div>
 
           <!-- Sound FX Toggle -->
@@ -82,7 +78,7 @@
         </div>
       </div>
 
-      <!-- Mobile Horizontal Strip -->
+      <!-- Mobile Horizontal Strip (Clean text tabs) -->
       <div class="lg:hidden mobile-nav-bar flex items-center gap-5 px-4 py-2 overflow-x-auto no-scrollbar border-t border-slate-900 bg-slate-950/95">
         <button data-nav-target="1" class="nav-screen-btn shrink-0 py-1 text-xs font-semibold text-sky-400 relative transition-colors whitespace-nowrap">
           <span>1. Pembuka</span>
@@ -108,10 +104,6 @@
           <span>6. Kuis</span>
           <span class="nav-active-indicator hidden absolute -bottom-1 left-0 right-0 h-0.5 bg-sky-400 rounded-full"></span>
         </button>
-        <button data-nav-target="7" class="nav-screen-btn shrink-0 py-1 text-xs font-medium text-slate-400 hover:text-white relative transition-colors whitespace-nowrap">
-          <span>7. Analytics</span>
-          <span class="nav-active-indicator hidden absolute -bottom-1 left-0 right-0 h-0.5 bg-sky-400 rounded-full"></span>
-        </button>
       </div>
     </header>
 
@@ -120,13 +112,15 @@
 
       <!-- ================= LAYAR 1: HALAMAN PEMBUKA ================= -->
       <section id="screen-1" class="screen-view active relative w-full flex flex-col justify-between items-center px-4 py-8 sm:py-12 bg-[#070F20]">
+        <!-- Background radial glows -->
         <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[500px] h-[200px] sm:h-[300px] bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
         <div class="absolute bottom-6 right-8 w-44 h-44 bg-blue-600/10 rounded-full blur-2xl pointer-events-none"></div>
         <div class="absolute top-12 left-8 w-44 h-44 bg-indigo-500/10 rounded-full blur-2xl pointer-events-none"></div>
 
+        <!-- Hero Title & Subtext -->
         <div class="relative z-10 max-w-3xl mx-auto text-center space-y-3 sm:space-y-4 my-auto w-full">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-950/80 border border-sky-800/80 text-sky-300 text-xs font-semibold">
-            <span>Media Pembelajaran Multimedia Interaktif &amp; Learning Analytics</span>
+            <span>Media Pembelajaran Multimedia Interaktif</span>
           </div>
 
           <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight px-2">
@@ -137,7 +131,7 @@
           </h1>
 
           <p class="text-slate-300 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed px-2">
-            Pelajari konsep penukaran elemen bersebelahan, visualisasikan pergeseran gelembung nilai terbesar ke ujung larik, uji pemahaman Anda, dan pantau perkembangan belajar melalui Dashboard Learning Analytics.
+            Pelajari konsep penukaran elemen bersebelahan, visualisasikan pergeseran gelembung nilai terbesar ke ujung larik, dan uji pemahaman Anda dengan simulasi serta kuis langsung.
           </p>
 
           <!-- Interactive Bar Visualizer Canvas Preview -->
@@ -154,7 +148,57 @@
                 </button>
               </div>
 
-              <div id="hero-bars-container" class="h-28 sm:h-32 lg:h-36 flex items-stretch justify-center gap-2 sm:gap-3 px-1 pt-2 pb-1 border-b border-slate-800 overflow-hidden"></div>
+              <!-- Bar visualizer container -->
+              <div id="hero-bars-container" class="h-28 sm:h-32 lg:h-36 flex items-stretch justify-center gap-2 sm:gap-3 px-1 pt-2 pb-1 border-b border-slate-800 overflow-hidden">
+                <div class="flex-1 max-w-[48px] min-w-[28px] h-full flex flex-col items-center justify-end">
+                  <span class="text-xs font-mono font-bold shrink-0 mb-1 transition-colors duration-200 text-slate-300">42</span>
+                  <div class="flex-1 w-full flex items-end justify-center min-h-0">
+                    <div style="height: 52.5%" class="w-full rounded-t-lg transition-all duration-300 flex items-start justify-center pt-0.5 bg-gradient-to-t from-blue-700 to-sky-500">
+                      <span class="w-1.5 h-1.5 rounded-full bg-white/50"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex-1 max-w-[48px] min-w-[28px] h-full flex flex-col items-center justify-end">
+                  <span class="text-xs font-mono font-bold shrink-0 mb-1 transition-colors duration-200 text-slate-300">18</span>
+                  <div class="flex-1 w-full flex items-end justify-center min-h-0">
+                    <div style="height: 22.5%" class="w-full rounded-t-lg transition-all duration-300 flex items-start justify-center pt-0.5 bg-gradient-to-t from-blue-700 to-sky-500">
+                      <span class="w-1.5 h-1.5 rounded-full bg-white/50"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex-1 max-w-[48px] min-w-[28px] h-full flex flex-col items-center justify-end">
+                  <span class="text-xs font-mono font-bold shrink-0 mb-1 transition-colors duration-200 text-slate-300">75</span>
+                  <div class="flex-1 w-full flex items-end justify-center min-h-0">
+                    <div style="height: 93.75%" class="w-full rounded-t-lg transition-all duration-300 flex items-start justify-center pt-0.5 bg-gradient-to-t from-blue-700 to-sky-500">
+                      <span class="w-1.5 h-1.5 rounded-full bg-white/50"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex-1 max-w-[48px] min-w-[28px] h-full flex flex-col items-center justify-end">
+                  <span class="text-xs font-mono font-bold shrink-0 mb-1 transition-colors duration-200 text-slate-300">29</span>
+                  <div class="flex-1 w-full flex items-end justify-center min-h-0">
+                    <div style="height: 36.25%" class="w-full rounded-t-lg transition-all duration-300 flex items-start justify-center pt-0.5 bg-gradient-to-t from-blue-700 to-sky-500">
+                      <span class="w-1.5 h-1.5 rounded-full bg-white/50"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex-1 max-w-[48px] min-w-[28px] h-full flex flex-col items-center justify-end">
+                  <span class="text-xs font-mono font-bold shrink-0 mb-1 transition-colors duration-200 text-slate-300">63</span>
+                  <div class="flex-1 w-full flex items-end justify-center min-h-0">
+                    <div style="height: 78.75%" class="w-full rounded-t-lg transition-all duration-300 flex items-start justify-center pt-0.5 bg-gradient-to-t from-blue-700 to-sky-500">
+                      <span class="w-1.5 h-1.5 rounded-full bg-white/50"></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex-1 max-w-[48px] min-w-[28px] h-full flex flex-col items-center justify-end">
+                  <span class="text-xs font-mono font-bold shrink-0 mb-1 transition-colors duration-200 text-slate-300">10</span>
+                  <div class="flex-1 w-full flex items-end justify-center min-h-0">
+                    <div style="height: 18%" class="w-full rounded-t-lg transition-all duration-300 flex items-start justify-center pt-0.5 bg-gradient-to-t from-blue-700 to-sky-500">
+                      <span class="w-1.5 h-1.5 rounded-full bg-white/50"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
               <div class="flex justify-between items-center mt-2.5 text-xs text-slate-500 font-mono">
                 <span>Indeks: [0]..[5]</span>
@@ -164,9 +208,9 @@
           </div>
 
           <!-- Feature Cards Row -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 pt-3 text-left max-w-3xl mx-auto">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-3 text-left max-w-2xl mx-auto">
             <div class="p-3 bg-slate-900/60 border border-slate-800/80 rounded-xl">
-              <div class="text-xs font-semibold text-sky-400 mb-0.5">1. Teori &amp; Animasi</div>
+              <div class="text-xs font-semibold text-sky-400 mb-0.5">1. Teori & Animasi</div>
               <p class="text-[11px] text-slate-400">Visualisasi putaran demi putaran (Pass 1-n) dengan kontrol putar dan jeda.</p>
             </div>
             <div class="p-3 bg-slate-900/60 border border-slate-800/80 rounded-xl">
@@ -174,25 +218,30 @@
               <p class="text-[11px] text-slate-400">Tukar langsung balok angka dengan klik mandiri serta pelacakan swap.</p>
             </div>
             <div class="p-3 bg-slate-900/60 border border-slate-800/80 rounded-xl">
-              <div class="text-xs font-semibold text-emerald-400 mb-0.5">3. Evaluasi &amp; Sertifikat</div>
+              <div class="text-xs font-semibold text-emerald-400 mb-0.5">3. Evaluasi & Sertifikat</div>
               <p class="text-[11px] text-slate-400">5 kuis terarah dengan umpan balik konsep dan penerbitan sertifikat kelulusan.</p>
-            </div>
-            <div class="p-3 bg-slate-900/60 border border-slate-800/80 rounded-xl">
-              <div class="text-xs font-semibold text-indigo-400 mb-0.5">4. Learning Analytics</div>
-              <p class="text-[11px] text-slate-400">Rekam aktivitas belajar, diagnosis kesulitan, dan rekomendasi adaptif.</p>
             </div>
           </div>
         </div>
 
-        <!-- Hero Bottom Buttons -->
-        <div class="relative z-10 pb-6 text-center w-full max-w-md sm:max-w-none px-4 shrink-0 mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+        <!-- Learning Analytics: anonymous learner identity -->
+        <div class="relative z-10 w-full max-w-md mx-auto mt-5 px-4">
+          <div class="rounded-2xl border border-sky-800/70 bg-slate-900/85 p-4 text-left shadow-lg">
+            <label for="student-id-input" class="block text-xs font-semibold text-sky-300 mb-2">Kode Peserta</label>
+            <input id="student-id-input" type="text" maxlength="20" autocomplete="off" spellcheck="false"
+              placeholder="Contoh: BS001"
+              class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-3 text-sm text-white placeholder:text-slate-500 focus:border-sky-500 focus:outline-none" />
+            <p class="mt-2 text-[11px] leading-relaxed text-slate-400">Gunakan kode anonim yang diberikan pengajar. Sistem mencatat halaman yang dibuka, durasi, aktivitas simulasi, dan jawaban kuis; tidak meminta nama lengkap.</p>
+            <p id="analytics-connection-status" class="mt-2 text-[11px] text-amber-300">Status pencatatan: lokal saja. Integrasi Google Sheets belum dikonfigurasi.</p>
+            <p id="student-id-error" class="hidden mt-2 text-[11px] text-rose-300" role="alert"></p>
+          </div>
+        </div>
+
+        <!-- Hero Bottom Button -->
+        <div class="relative z-10 pb-6 text-center w-full max-w-xs sm:max-w-none px-4 shrink-0 mt-4">
           <button id="hero-start-btn" class="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 sm:py-4 text-sm sm:text-base font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 rounded-2xl shadow-lg shadow-sky-500/25 hover:shadow-sky-500/40 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 cursor-pointer">
             <span>Mulai Belajar</span>
             <svg class="w-5 h-5 text-sky-100 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-          </button>
-          <button data-nav-target="7" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 sm:py-4 text-sm font-semibold text-slate-200 bg-slate-900/90 hover:bg-slate-800 border border-slate-700 hover:border-sky-500/50 rounded-2xl transition-all cursor-pointer">
-            <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-            <span>Lihat Dashboard Analytics</span>
           </button>
         </div>
       </section>
@@ -214,23 +263,16 @@
             </p>
           </div>
 
-          <!-- Progress summary + Dashboard Shortcut -->
-          <div class="flex flex-wrap items-center gap-3 self-stretch sm:self-auto shrink-0">
-            <button data-nav-target="7" class="px-3.5 py-2.5 bg-indigo-950/60 hover:bg-indigo-900/60 border border-indigo-700/70 rounded-xl text-xs font-semibold text-indigo-300 flex items-center gap-2 transition-colors cursor-pointer">
-              <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-              <span>Dashboard Analytics</span>
-            </button>
-
-            <div class="bg-slate-900 border border-slate-800 rounded-xl px-4 py-2 flex items-center justify-between sm:justify-start gap-4 shadow-sm">
-              <div>
-                <div class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Status Pembelajaran</div>
-                <div id="menu-completed-label" class="text-xs sm:text-sm font-semibold text-slate-100">
-                  0 dari 4 Topik Selesai
-                </div>
+          <!-- Progress summary -->
+          <div class="bg-slate-900 border border-slate-800 rounded-xl px-4 py-2.5 flex items-center justify-between sm:justify-start gap-4 self-stretch sm:self-auto shrink-0 shadow-sm">
+            <div>
+              <div class="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">Status Pembelajaran</div>
+              <div id="menu-completed-label" class="text-xs sm:text-sm font-semibold text-slate-100">
+                1 dari 4 Topik Selesai
               </div>
-              <div id="menu-completed-circle" class="w-10 h-10 rounded-full border-2 border-slate-700 flex items-center justify-center font-mono font-bold text-sky-400 text-xs">
-                0%
-              </div>
+            </div>
+            <div id="menu-completed-circle" class="w-10 h-10 rounded-full border-2 border-slate-700 flex items-center justify-center font-mono font-bold text-sky-400 text-xs">
+              25%
             </div>
           </div>
         </div>
@@ -256,7 +298,7 @@
                   Belum Dimulai
                 </div>
               </div>
-              <p class="text-xs font-medium text-sky-400/90 mb-1">Kompetensi &amp; Sasaran Belajar</p>
+              <p class="text-xs font-medium text-sky-400/90 mb-1">Kompetensi & Sasaran Belajar</p>
               <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
                 Pahami 3 sasaran kompetensi: menjelaskan konsep, menerapkan langkah penukaran, dan menganalisis kompleksitas waktu.
               </p>
@@ -278,7 +320,7 @@
                   <div class="min-w-0 flex-1">
                     <span class="text-[11px] font-mono text-slate-500">02</span>
                     <h3 class="text-base font-bold text-white group-hover:text-sky-400 transition-colors truncate">
-                      Konsep &amp; Cara Kerja
+                      Konsep & Cara Kerja
                     </h3>
                   </div>
                 </div>
@@ -286,7 +328,7 @@
                   Belum Dimulai
                 </div>
               </div>
-              <p class="text-xs font-medium text-sky-400/90 mb-1">Prinsip &amp; Visualisasi Pass</p>
+              <p class="text-xs font-medium text-sky-400/90 mb-1">Prinsip & Visualisasi Pass</p>
               <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
                 Pelajari mekanisme perbandingan elemen bersebelahan, animasi putaran (pass), serta analogi gelembung naik ke permukaan.
               </p>
@@ -316,7 +358,7 @@
                   Belum Dimulai
                 </div>
               </div>
-              <p class="text-xs font-medium text-sky-400/90 mb-1">Praktik Mandiri &amp; Uji Coba</p>
+              <p class="text-xs font-medium text-sky-400/90 mb-1">Praktik Mandiri & Uji Coba</p>
               <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
                 Latih kemampuan dengan menukar langsung elemen larik [5, 2, 8, 1, 9] dan perhatikan aturan Bubble Sort secara visual.
               </p>
@@ -338,7 +380,7 @@
                   <div class="min-w-0 flex-1">
                     <span class="text-[11px] font-mono text-slate-500">04</span>
                     <h3 class="text-base font-bold text-white group-hover:text-sky-400 transition-colors truncate">
-                      Kuis &amp; Umpan Balik
+                      Kuis & Umpan Balik
                     </h3>
                   </div>
                 </div>
@@ -346,7 +388,7 @@
                   Belum Dimulai
                 </div>
               </div>
-              <p class="text-xs font-medium text-sky-400/90 mb-1">Evaluasi Pemahaman &amp; Skoring</p>
+              <p class="text-xs font-medium text-sky-400/90 mb-1">Evaluasi Pemahaman & Skoring</p>
               <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
                 Uji pemahaman Anda melalui 5 soal terarah, dapatkan umpan balik instan, lencana pencapaian, dan refleksi akhir.
               </p>
@@ -362,7 +404,7 @@
         <div class="p-4 bg-slate-900/50 border border-slate-800 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
           <div class="text-center sm:text-left text-xs">
             <span class="font-semibold text-slate-200">Alur Belajar Disarankan: </span>
-            Tujuan Pembelajaran → Konsep &amp; Cara Kerja → Praktik Simulasi → Evaluasi Kuis → Dashboard Learning Analytics.
+            Tujuan Pembelajaran → Konsep & Cara Kerja → Praktik Simulasi → Evaluasi Kuis.
           </div>
           <button data-nav-target="3" class="w-full sm:w-auto text-center px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white rounded-xl text-xs font-semibold transition-colors cursor-pointer shrink-0 shadow-md shadow-sky-600/20">
             Mulai Modul Pertama
@@ -372,6 +414,7 @@
 
       <!-- ================= LAYAR 3: TUJUAN PEMBELAJARAN ================= -->
       <section id="screen-3" class="screen-view max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 w-full flex flex-col justify-between">
+        <!-- Header -->
         <div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-800 shrink-0">
           <div>
             <button data-nav-target="2" class="btn-back inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white transition-colors mb-1 cursor-pointer">
@@ -382,7 +425,7 @@
               <span class="text-[10px] font-mono text-sky-400">BAGIAN 01 · KOMPETENSI</span>
               <span class="text-slate-600">·</span>
               <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight">
-                Tujuan Pembelajaran &amp; Capaian
+                Tujuan Pembelajaran & Capaian
               </h2>
             </div>
           </div>
@@ -391,6 +434,7 @@
           </div>
         </div>
 
+        <!-- 3 Core Competencies -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
           <div class="p-5 rounded-2xl border border-slate-800 bg-slate-900/80 space-y-3">
             <div class="w-10 h-10 rounded-xl bg-sky-950 border border-sky-800 flex items-center justify-center text-sky-400 font-bold text-sm">
@@ -418,15 +462,16 @@
             </div>
             <h3 class="text-base font-bold text-white">Menganalisis Kompleksitas</h3>
             <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Siswa mampu mengidentifikasi efisiensi algoritma: kompleksitas waktu O(n²) pada kasus rata-rata &amp; terburuk, serta kompleksitas ruang memori O(1).
+              Siswa mampu mengidentifikasi efisiensi algoritma: kompleksitas waktu O(n²) pada kasus rata-rata & terburuk, serta kompleksitas ruang memori O(1).
             </p>
           </div>
         </div>
 
+        <!-- Deep Dive Complexity Section -->
         <div class="p-5 rounded-2xl border border-slate-800 bg-slate-900/50 space-y-4 mb-6">
           <h4 class="text-sm font-bold text-white flex items-center gap-2">
             <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-            Analisis Kompleksitas &amp; Perbandingan Efisiensi
+            Analisis Kompleksitas & Perbandingan Efisiensi
           </h4>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div class="p-3.5 bg-slate-950/70 border border-slate-800/80 rounded-xl space-y-2">
@@ -448,13 +493,14 @@
           </div>
         </div>
 
+        <!-- Navigation Buttons -->
         <div class="pt-4 border-t border-slate-800 flex items-center justify-between gap-3 shrink-0">
           <button data-nav-target="2" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-slate-300 hover:text-white bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-xl transition-colors cursor-pointer">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
             <span>Kembali ke Menu Utama</span>
           </button>
           <button data-nav-target="4" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 text-xs font-semibold text-white bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-400 hover:to-blue-500 rounded-xl shadow-md shadow-sky-500/20 transition-all cursor-pointer">
-            <span>Lanjut ke Konsep &amp; Cara Kerja</span>
+            <span>Lanjut ke Konsep & Cara Kerja</span>
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </button>
         </div>
@@ -462,21 +508,23 @@
 
       <!-- ================= LAYAR 4: KONSEP & CARA KERJA ================= -->
       <section id="screen-4" class="screen-view max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 w-full flex flex-col justify-between">
-        <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800 shrink-0">
+        <!-- Header -->
+        <div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-800 shrink-0">
           <div>
             <button data-nav-target="2" class="btn-back inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white transition-colors mb-1 cursor-pointer">
               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
               <span>Kembali ke Menu Utama</span>
             </button>
             <div class="flex items-center gap-2">
-              <span class="text-[10px] font-mono text-sky-400">BAGIAN 02 · TEORI &amp; DEMO</span>
+              <span class="text-[10px] font-mono text-sky-400">BAGIAN 02 · TEORI & DEMO</span>
               <span class="text-slate-600">·</span>
               <h2 class="text-base sm:text-lg md:text-xl font-bold text-white tracking-tight">
-                Konsep &amp; Cara Kerja Bubble Sort
+                Konsep & Cara Kerja Bubble Sort
               </h2>
             </div>
           </div>
 
+          <!-- Controls Toolbar -->
           <div class="flex items-center gap-2 bg-slate-900 border border-slate-800 p-1.5 rounded-xl">
             <button id="demo-play-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg bg-sky-500 hover:bg-sky-400 text-white transition-all cursor-pointer">
               <svg id="demo-play-icon" class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/></svg>
@@ -497,20 +545,27 @@
           </div>
         </div>
 
+        <!-- 2-Zone Grid: Left Stage (Visualizer) & Right Deck (Explanation) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 my-6">
+          <!-- Left Zone: Visualizer Sandbox (7 cols) -->
           <div class="lg:col-span-7 flex flex-col justify-between bg-slate-900/90 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-lg space-y-4">
+            <!-- Visualizer header status -->
             <div class="flex items-center justify-between gap-2 pb-1">
               <div class="flex items-center gap-2">
                 <span class="inline-block w-2.5 h-2.5 rounded-full bg-sky-400 animate-ping"></span>
-                <span id="demo-step-counter" class="text-xs sm:text-sm font-semibold text-white">Langkah 0 dari 7</span>
+                <span id="demo-step-counter" class="text-xs sm:text-sm font-semibold text-white">Langkah 0 dari 8</span>
               </div>
               <div id="demo-action-badge" class="text-[10px] font-mono px-2.5 py-1 rounded-full border border-slate-700 bg-slate-800 text-slate-300">
                 SIAP MULAI
               </div>
             </div>
 
-            <div id="demo-bars-container" class="h-32 sm:h-36 lg:h-40 flex items-stretch justify-center gap-2 sm:gap-4 px-2 pt-3 pb-1 border-b border-slate-800 bg-slate-950/60 rounded-xl relative overflow-hidden"></div>
+            <!-- Vertical Bar Canvas -->
+            <div id="demo-bars-container" class="h-32 sm:h-36 lg:h-40 flex items-stretch justify-center gap-2 sm:gap-4 px-2 pt-3 pb-1 border-b border-slate-800 bg-slate-950/60 rounded-xl relative overflow-hidden">
+              <!-- Dynamically populated by JS -->
+            </div>
 
+            <!-- Step Explanation Callout -->
             <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1.5">
               <div class="flex items-center gap-1.5 text-xs font-semibold text-sky-400">
                 <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -525,6 +580,7 @@
             </div>
           </div>
 
+          <!-- Right Zone: Theory & Code Deep Dive (5 cols) -->
           <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
             <div class="p-4 bg-slate-900/80 border border-slate-800 rounded-2xl space-y-3">
               <h3 class="text-sm font-bold text-white flex items-center gap-2">
@@ -555,6 +611,7 @@
           </div>
         </div>
 
+        <!-- Navigation Buttons -->
         <div class="pt-4 border-t border-slate-800 flex items-center justify-between gap-3 shrink-0">
           <button data-nav-target="2" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-slate-300 hover:text-white bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-xl transition-colors cursor-pointer">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
@@ -569,6 +626,7 @@
 
       <!-- ================= LAYAR 5: SIMULASI INTERAKTIF ================= -->
       <section id="screen-5" class="screen-view max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 w-full flex flex-col justify-between">
+        <!-- Header -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-800 shrink-0">
           <div>
             <button data-nav-target="2" class="btn-back inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white transition-colors mb-1 cursor-pointer">
@@ -584,7 +642,8 @@
             </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2">
+          <!-- Top Sandbox Actions -->
+          <div class="flex items-center gap-2">
             <button id="sim-random-btn" class="px-3 py-1.5 text-xs font-medium text-slate-300 hover:text-white bg-slate-900 border border-slate-800 rounded-xl transition-colors cursor-pointer">
               Acak Angka Baru
             </button>
@@ -597,6 +656,7 @@
           </div>
         </div>
 
+        <!-- Metrics Bar -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-4">
           <div class="bg-slate-900/80 border border-slate-800 px-3.5 py-2.5 rounded-xl">
             <span class="text-[10px] text-slate-400 block font-medium">Langkah Dilakukan</span>
@@ -621,6 +681,7 @@
           </div>
         </div>
 
+        <!-- Interactive Stage: Interactive Bars -->
         <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-lg space-y-4 my-2">
           <div class="flex items-center justify-between text-xs text-slate-400 pb-1">
             <div>
@@ -632,8 +693,12 @@
             </div>
           </div>
 
-          <div id="sim-bars-container" class="h-36 sm:h-44 lg:h-48 flex items-stretch justify-center gap-3 sm:gap-6 px-2 pt-4 pb-2 bg-slate-950/70 border border-slate-800/80 rounded-xl relative overflow-hidden"></div>
+          <!-- Interactive Bar Canvas -->
+          <div id="sim-bars-container" class="h-36 sm:h-44 lg:h-48 flex items-stretch justify-center gap-3 sm:gap-6 px-2 pt-4 pb-2 bg-slate-950/70 border border-slate-800/80 rounded-xl relative overflow-hidden">
+            <!-- Dynamically populated by JS -->
+          </div>
 
+          <!-- Live Feedback Banner -->
           <div id="sim-feedback-box" class="p-3.5 rounded-xl border border-slate-800 bg-slate-950/80 text-slate-300 flex items-center gap-3 transition-colors">
             <div id="sim-feedback-icon" class="text-sky-400 shrink-0">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
@@ -645,6 +710,7 @@
           </div>
         </div>
 
+        <!-- Navigation & Progression Gate -->
         <div class="pt-4 border-t border-slate-800 flex items-center justify-between gap-3 shrink-0">
           <button data-nav-target="4" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold text-slate-300 hover:text-white bg-slate-900 border border-slate-800 hover:border-slate-700 rounded-xl transition-colors cursor-pointer">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
@@ -660,6 +726,7 @@
 
       <!-- ================= LAYAR 6: KUIS & EVALUASI ================= -->
       <section id="screen-6" class="screen-view max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 w-full flex flex-col justify-between">
+        <!-- Header -->
         <div class="flex items-center justify-between gap-3 pb-3 border-b border-slate-800 shrink-0">
           <div>
             <button data-nav-target="2" class="btn-back inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white transition-colors mb-1 cursor-pointer">
@@ -670,11 +737,12 @@
               <span class="text-[10px] font-mono text-amber-400">BAGIAN 04 · EVALUASI</span>
               <span class="text-slate-600">·</span>
               <h2 class="text-base sm:text-lg md:text-xl font-bold text-white tracking-tight">
-                Kuis Pemahaman &amp; Refleksi Belajar
+                Kuis Pemahaman & Refleksi Belajar
               </h2>
             </div>
           </div>
 
+          <!-- Question counter -->
           <div id="quiz-question-counter-box" class="text-right">
             <span class="text-[10px] font-mono text-slate-400 block">Nomor Soal</span>
             <span id="quiz-active-num" class="text-xs sm:text-sm font-bold font-mono text-sky-400">1 / 5</span>
@@ -684,9 +752,10 @@
         <!-- 6A: ACTIVE QUIZ VIEW -->
         <div id="quiz-active-view" class="my-6">
           <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl space-y-5">
+            <!-- Progress strip -->
             <div class="flex items-center justify-between text-xs text-slate-400 pb-1">
               <span id="quiz-topic-badge" class="px-2.5 py-1 rounded-md bg-slate-800 text-sky-300 font-mono text-[11px]">
-                Topik: Konsep &amp; Mekanisme
+                Topik: Konsep & Mekanisme
               </span>
               <div class="flex items-center gap-2">
                 <div class="w-24 sm:w-32 h-1.5 bg-slate-800 rounded-full overflow-hidden">
@@ -700,8 +769,12 @@
               Pertanyaan sedang dimuat...
             </h3>
 
-            <div id="quiz-options-container" class="space-y-3"></div>
+            <!-- Options List (Spacious cards) -->
+            <div id="quiz-options-container" class="space-y-3">
+              <!-- Dynamically populated by JS -->
+            </div>
 
+            <!-- Instant Feedback Callout -->
             <div id="quiz-feedback-box" class="hidden p-4 rounded-xl border flex items-start gap-3 text-xs sm:text-sm leading-relaxed">
               <div id="quiz-feedback-icon" class="shrink-0 mt-0.5"></div>
               <div>
@@ -710,6 +783,7 @@
               </div>
             </div>
 
+            <!-- Action buttons -->
             <div class="pt-3 border-t border-slate-800 flex items-center justify-between gap-3">
               <div id="quiz-instruction-text" class="text-xs text-slate-400">
                 Pilih satu opsi, lalu tekan Cek Jawaban.
@@ -730,9 +804,11 @@
 
         <!-- 6B: ASSESSMENT RESULT & SCORING VIEW -->
         <div id="quiz-result-view" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5 my-6">
+          <!-- Main Score Card (7 cols) -->
           <div class="lg:col-span-7 bg-slate-900/90 border border-slate-800 rounded-2xl p-6 shadow-xl text-center relative overflow-hidden flex flex-col justify-between space-y-4">
             <div id="result-glow" class="absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-64 rounded-full blur-3xl pointer-events-none opacity-20 bg-emerald-500"></div>
 
+            <!-- Score Ring -->
             <div class="relative z-10 inline-flex flex-col items-center justify-center">
               <div id="result-score-ring" class="w-24 h-24 sm:w-32 sm:h-32 rounded-full border-4 flex flex-col items-center justify-center p-2 mb-4 border-emerald-500 bg-emerald-950/40 text-emerald-400 shadow-xl ring-4 ring-emerald-500/20">
                 <span id="result-percentage-text" class="text-2xl sm:text-3xl font-extrabold font-mono tabular-nums">100%</span>
@@ -741,14 +817,25 @@
               <div id="result-badge-container"></div>
             </div>
 
+            <!-- Messages -->
             <div class="space-y-1.5 relative z-10">
               <h3 id="result-title" class="text-lg font-bold text-white">Evaluasi Selesai</h3>
               <p id="result-message" class="text-xs sm:text-sm text-slate-300 max-w-md mx-auto leading-relaxed"></p>
             </div>
 
-            <div id="result-actions-container" class="relative z-10 pt-3 border-t border-slate-800 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3"></div>
+            <!-- Personalized recommendation based on answered quiz topics -->
+            <div id="result-recommendations" class="relative z-10 rounded-xl border border-sky-800/70 bg-sky-950/40 p-4 text-left">
+              <h4 class="text-xs font-bold text-sky-300 mb-2">Rekomendasi Belajar</h4>
+              <ul id="result-recommendations-list" class="space-y-1.5 text-xs text-slate-300">
+                <li>Rekomendasi akan ditampilkan berdasarkan jawaban kuis.</li>
+              </ul>
+            </div>
+
+            <!-- Action buttons -->
+            <div id="result-actions-container" class="relative z-10 pt-3 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-center gap-3"></div>
           </div>
 
+          <!-- Reflection & Feedback Card (5 cols) -->
           <div class="lg:col-span-5 bg-slate-900/70 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between space-y-4">
             <div>
               <div class="flex items-center gap-2 mb-2 text-indigo-400 font-semibold text-sm">
@@ -759,6 +846,7 @@
                 Tuliskan hal paling berharga yang Anda pelajari mengenai algoritma Bubble Sort hari ini:
               </p>
 
+              <!-- Quick Prompt Chips -->
               <div class="flex flex-wrap gap-1.5 mb-3">
                 <button type="button" data-text="Saya sekarang paham bahwa elemen terbesar mengapung ke ujung kanan pada setiap pass." class="reflection-chip text-[11px] px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors cursor-pointer text-left">
                   💡 Konsep Gelembung Mengapung
@@ -769,6 +857,7 @@
               </div>
             </div>
 
+            <!-- Reflection Form -->
             <form id="reflection-form" class="space-y-3">
               <textarea id="reflection-input" rows="3" placeholder="Tuliskan catatan refleksi singkat Anda..." class="w-full p-3 bg-slate-950 border border-slate-800 rounded-xl text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-500 transition-colors resize-none"></textarea>
               <button type="submit" class="w-full py-2.5 text-xs font-semibold text-white bg-sky-600 hover:bg-sky-500 rounded-xl transition-colors cursor-pointer">
@@ -776,246 +865,13 @@
               </button>
             </form>
 
+            <!-- Reflection Submitted Card -->
             <div id="reflection-success-box" class="hidden p-3 bg-emerald-950/40 border border-emerald-800/60 rounded-xl space-y-1">
               <div class="flex items-center gap-1.5 text-emerald-400 font-semibold text-xs">
-                <span>✔ Refleksi Berhasil Disimpan &amp; Tercatat di Analytics!</span>
+                <span>✔ Refleksi Berhasil Disimpan!</span>
               </div>
               <p id="reflection-saved-quote" class="text-xs text-slate-300 italic"></p>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= LAYAR 7: DASHBOARD LEARNING ANALYTICS ================= -->
-      <section id="screen-7" class="screen-view max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 w-full flex flex-col space-y-6">
-        <!-- Header & Toolbar -->
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-800">
-          <div>
-            <button data-nav-target="2" class="btn-back inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white transition-colors mb-1 cursor-pointer">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
-              <span>Kembali ke Peta Materi</span>
-            </button>
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="px-2 py-0.5 rounded bg-indigo-950 border border-indigo-700 text-[10px] font-mono text-indigo-300">LEARNING ANALYTICS</span>
-              <h2 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                Dashboard Analisis Aktivitas &amp; Pemahaman Belajar
-              </h2>
-            </div>
-            <p class="text-xs sm:text-sm text-slate-400 mt-0.5">
-              Merekam jejak digital belajar (7 metrik utama), menampilkan Descriptive &amp; Diagnostic Analytics, serta rekomendasi adaptif.
-            </p>
-          </div>
-
-          <!-- Demo / Export / Reset Controls -->
-          <div class="flex flex-wrap items-center gap-2 shrink-0">
-            <button id="la-seed-demo-btn" class="px-3 py-2 text-xs font-semibold text-sky-300 hover:text-white bg-sky-950/70 hover:bg-sky-900 border border-sky-700/70 rounded-xl transition-colors cursor-pointer" title="Isi contoh data beberapa sesi belajar untuk demonstrasi">
-              Muat Data Contoh (Demo)
-            </button>
-            <button id="la-export-json-btn" class="px-3 py-2 text-xs font-medium text-slate-300 hover:text-white bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-xl transition-colors cursor-pointer">
-              Ekspor JSON
-            </button>
-            <button id="la-reset-btn" class="px-3 py-2 text-xs font-medium text-rose-300 hover:text-white bg-rose-950/40 hover:bg-rose-900/60 border border-rose-800/70 rounded-xl transition-colors cursor-pointer">
-              Reset Log Analytics
-            </button>
-          </div>
-        </div>
-
-        <!-- 1. DESCRIPTIVE ANALYTICS: KPI SUMMARY CARDS (WHAT HAPPENED?) -->
-        <div class="space-y-2">
-          <div class="flex items-center justify-between">
-            <h3 class="text-xs font-mono uppercase tracking-wider text-sky-400 font-semibold">
-              1. Descriptive Analytics — Ringkasan Aktivitas (What Happened?)
-            </h3>
-            <span id="la-session-badge" class="text-[11px] font-mono text-slate-400 bg-slate-900 border border-slate-800 px-2.5 py-0.5 rounded-full">
-              Sesi Belajar: 1x
-            </span>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <!-- KPI 1: Completion Rate -->
-            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-2.5">
-              <div class="flex items-center justify-between text-xs text-slate-400">
-                <span>Penyelesaian Modul</span>
-                <span class="text-sky-400 font-mono font-bold" id="la-kpi-completion-text">0%</span>
-              </div>
-              <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-                <div id="la-kpi-completion-bar" class="h-full bg-gradient-to-r from-sky-500 to-cyan-400 transition-all duration-300 rounded-full" style="width: 0%"></div>
-              </div>
-              <p id="la-kpi-completion-sub" class="text-[11px] text-slate-400">0 dari 4 topik dibuka</p>
-            </div>
-
-            <!-- KPI 2: Average & Best Quiz Score -->
-            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-1">
-              <span class="text-xs text-slate-400 block">Rata-rata Skor Kuis</span>
-              <div class="flex items-baseline gap-2">
-                <span id="la-kpi-avg-score" class="text-2xl font-extrabold font-mono text-emerald-400 tabular-nums">-</span>
-                <span id="la-kpi-best-score" class="text-[11px] font-mono text-slate-400">Tertinggi: -</span>
-              </div>
-              <p id="la-kpi-attempts-sub" class="text-[11px] text-slate-400">Belum ada percobaan kuis</p>
-            </div>
-
-            <!-- KPI 3: Time on Task -->
-            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-1">
-              <span class="text-xs text-slate-400 block">Total Waktu Belajar (Time on Task)</span>
-              <div class="flex items-baseline gap-2">
-                <span id="la-kpi-total-time" class="text-2xl font-extrabold font-mono text-cyan-400 tabular-nums">0 dtk</span>
-              </div>
-              <p id="la-kpi-time-breakdown" class="text-[11px] text-slate-400 truncate">Materi: 0d · Simulasi: 0d · Kuis: 0d</p>
-            </div>
-
-            <!-- KPI 4: Simulation Process Accuracy -->
-            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-1">
-              <span class="text-xs text-slate-400 block">Akurasi Langkah Simulasi</span>
-              <div class="flex items-baseline gap-2">
-                <span id="la-kpi-sim-accuracy" class="text-2xl font-extrabold font-mono text-amber-400 tabular-nums">-</span>
-                <span id="la-kpi-sim-hints" class="text-[11px] font-mono text-slate-400">Hint: 0x</span>
-              </div>
-              <p id="la-kpi-sim-sub" class="text-[11px] text-slate-400">0 langkah valid · 0 kesalahan</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2. VISUALISASI DATA (LINE CHART, BAR CHART, DONUT CHART) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <!-- Line Chart: Perkembangan Skor Kuis dari Waktu ke Waktu (5 cols) -->
-          <div class="lg:col-span-5 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between space-y-3">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <h4 class="text-sm font-bold text-white">Tren Perubahan Skor Kuis</h4>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-sky-300">Line Chart</span>
-              </div>
-              <p class="text-xs text-slate-400 mt-0.5">Memantau perkembangan pemahaman antar percobaan kuis.</p>
-            </div>
-            <div id="la-line-chart-container" class="w-full h-44 bg-slate-950/70 border border-slate-800/80 rounded-xl p-3 flex items-center justify-center">
-              <!-- Populated by JS -->
-            </div>
-            <div class="text-[11px] text-slate-400 flex items-center justify-between">
-              <span>Target Kelulusan (KKM): <strong class="text-emerald-400">80%</strong></span>
-              <span id="la-trend-label" class="font-mono text-slate-300">Menunggu data kuis</span>
-            </div>
-          </div>
-
-          <!-- Bar Chart: Analisis Jawaban Benar per Topik Soal (4 cols) -->
-          <div class="lg:col-span-4 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between space-y-3">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <h4 class="text-sm font-bold text-white">Akurasi per Topik Soal</h4>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-indigo-300">Bar Chart</span>
-              </div>
-              <p class="text-xs text-slate-400 mt-0.5">Mengidentifikasi konsep Bubble Sort yang paling sulit.</p>
-            </div>
-            <div id="la-bar-chart-container" class="space-y-2.5 my-auto py-1">
-              <!-- Populated by JS -->
-            </div>
-            <div class="text-[11px] text-slate-400">
-              Topik terlemah otomatis dianalisis pada panel Diagnostic.
-            </div>
-          </div>
-
-          <!-- Donut Chart: Proporsi Aktivitas Simulasi Mandiri (3 cols) -->
-          <div class="lg:col-span-3 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between space-y-3">
-            <div>
-              <div class="flex items-center justify-between gap-2">
-                <h4 class="text-sm font-bold text-white">Proporsi Simulasi</h4>
-                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-cyan-300">Donut Chart</span>
-              </div>
-              <p class="text-xs text-slate-400 mt-0.5">Perbandingan langkah valid vs kesalahan aturan.</p>
-            </div>
-            <div id="la-donut-chart-container" class="flex flex-col items-center justify-center my-auto py-1">
-              <!-- Populated by JS -->
-            </div>
-            <div id="la-donut-legend" class="space-y-1 text-[11px] text-slate-300">
-              <!-- Populated by JS -->
-            </div>
-          </div>
-        </div>
-
-        <!-- 3. DIAGNOSTIC ANALYTICS & PRESCRIPTIVE RECOMMENDATION -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <!-- Diagnostic Analytics Panel (Why did it happen?) -->
-          <div class="bg-slate-900/90 border border-amber-800/50 rounded-2xl p-5 space-y-3.5 shadow-lg">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
-                <h3 class="text-sm sm:text-base font-bold text-white">2. Diagnostic Analytics (Why Did It Happen?)</h3>
-              </div>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-950/80 border border-amber-800 text-amber-300">Analisis Akar Masalah</span>
-            </div>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Menginterpretasikan penyebab kesalahan berdasarkan pola jawaban soal, kesalahan langkah simulasi, dan durasi belajar dalam konteks:
-            </p>
-            <div id="la-diagnostic-list" class="space-y-2.5">
-              <!-- Populated by JS -->
-            </div>
-          </div>
-
-          <!-- Prescriptive Analytics / Recommendation Panel (What should we do?) -->
-          <div class="bg-slate-900/90 border border-emerald-800/50 rounded-2xl p-5 space-y-3.5 shadow-lg">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-                <h3 class="text-sm sm:text-base font-bold text-white">3. Recommendation / Adaptive Action</h3>
-              </div>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950/80 border border-emerald-800 text-emerald-300">Prescriptive Analytics</span>
-            </div>
-            <p class="text-xs text-slate-400 leading-relaxed">
-              Rekomendasi langkah pembelajaran berikutnya yang dipersonalisasi berdasarkan profil data Anda:
-            </p>
-            <div id="la-recommendation-list" class="space-y-2.5">
-              <!-- Populated by JS -->
-            </div>
-          </div>
-        </div>
-
-        <!-- 4. TABLE: RIWAYAT PERCOBAAN KUIS & LOG REFLEKSI -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          <!-- Table Riwayat Percobaan Kuis (8 cols) -->
-          <div class="lg:col-span-8 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3">
-            <div class="flex items-center justify-between">
-              <h4 class="text-sm font-bold text-white">Tabel Riwayat Percobaan Evaluasi (Data Individual)</h4>
-              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300">Table</span>
-            </div>
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse text-xs">
-                <thead>
-                  <tr class="border-b border-slate-800 text-slate-400 font-mono text-[11px]">
-                    <th class="py-2.5 px-3">Percobaan</th>
-                    <th class="py-2.5 px-3">Waktu Selesai</th>
-                    <th class="py-2.5 px-3">Durasi</th>
-                    <th class="py-2.5 px-3">Benar</th>
-                    <th class="py-2.5 px-3">Skor</th>
-                    <th class="py-2.5 px-3">Interpretasi</th>
-                  </tr>
-                </thead>
-                <tbody id="la-attempts-table-body" class="divide-y divide-slate-800/70 text-slate-200">
-                  <!-- Populated by JS -->
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- Log Refleksi Belajar Siswa (4 cols) -->
-          <div class="lg:col-span-4 bg-slate-900/90 border border-slate-800 rounded-2xl p-5 space-y-3 flex flex-col justify-between">
-            <div>
-              <h4 class="text-sm font-bold text-white mb-1">Log Refleksi &amp; Interaksi</h4>
-              <p class="text-xs text-slate-400 mb-3">Catatan metakognisi peserta didik setelah kuis:</p>
-              <div id="la-reflections-list" class="space-y-2 max-h-48 overflow-y-auto pr-1">
-                <!-- Populated by JS -->
-              </div>
-            </div>
-            <button data-nav-target="6" class="w-full py-2 text-xs font-semibold text-sky-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-xl transition-colors cursor-pointer">
-              Buka Kuis &amp; Tulis Refleksi
-            </button>
-          </div>
-        </div>
-
-        <!-- 5. CATATAN ETIKA, PRIVASI & INTERPRETASI KONTEKSTUAL (PERT-13) -->
-        <div class="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-400">
-          <div class="space-y-1">
-            <span class="font-semibold text-slate-200 block">Transparansi Privasi &amp; Prinsip Interpretasi Data (Pert-13):</span>
-            <p class="leading-relaxed">
-              Seluruh data pembelajaran disimpan secara lokal pada perangkat Anda (<code class="text-sky-300">localStorage</code>) dan tidak dikirim ke server eksternal. Angka analitik digunakan sebagai indikator pendukung refleksi belajar, bukan pelabelan mutlak terhadap kemampuan peserta didik.
-            </p>
           </div>
         </div>
       </section>
@@ -1055,19 +911,20 @@
         </div>
 
         <div class="flex items-center gap-2 pt-2">
-          <button id="modal-close-analytics-btn" class="w-full py-2.5 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl transition-colors cursor-pointer">
-            Lihat Dashboard Analytics
-          </button>
           <button id="modal-close-menu-btn" class="w-full py-2.5 text-xs font-semibold text-white bg-sky-600 hover:bg-sky-500 rounded-xl transition-colors cursor-pointer">
-            Menu Utama
+            Kembali ke Menu Utama
           </button>
           <button id="modal-close-home-btn" class="w-full py-2.5 text-xs font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-xl transition-colors cursor-pointer">
-            Pembuka
+            Halaman Pembuka
           </button>
         </div>
       </div>
     </div>
 
+    <!-- CLEAN FOOTER -->
+
+    <!-- Learning Analytics configuration and app modules -->
+    <script src="./config.js"></script>
     <script type="module" src="./script.js"></script>
   </body>
 </html>

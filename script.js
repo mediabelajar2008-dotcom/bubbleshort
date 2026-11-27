@@ -1,3 +1,5 @@
+import { analytics } from './analytics.js';
+
 // ==========================================
 // 1. WEB AUDIO SYNTHESIZER (MICRO-FEEDBACK)
 // ==========================================
@@ -83,7 +85,7 @@ class SoundFX {
     const ctx = this.getContext();
     if (!ctx) return;
     try {
-      const notes = [523.25, 659.25, 783.99, 1046.5];
+      const notes = [523.25, 659.25, 783.99, 1046.5]; // C5, E5, G5, C6
       notes.forEach((freq, idx) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
@@ -171,7 +173,7 @@ function triggerConfetti() {
       particles.forEach((p) => {
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.28;
+        p.vy += 0.28; // gravity
         p.rotation += p.vRot;
         p.alpha = Math.max(0, 1 - elapsed / 2200);
 
@@ -199,152 +201,35 @@ function triggerConfetti() {
 }
 
 // ==========================================
-// 3. LEARNING ANALYTICS ENGINE (PERT-13 & UAS)
-// ==========================================
-const LA_STORAGE_KEY = 'bubbleSort_LearningAnalytics_v1';
-
-const TOPIC_LABELS = [
-  'Prinsip Dasar',
-  'Kondisi Swap',
-  'Hasil Setiap Pass',
-  'Kompleksitas O(n²)',
-  'Analogi Gelembung',
-];
-
-function createDefaultAnalyticsState() {
-  return {
-    sessionCount: 1,
-    visitedModules: [], // [3, 4, 5, 6]
-    timeOnTask: {
-      materi: 0,   // Screen 3 & 4 (detik)
-      simulasi: 0, // Screen 5 (detik)
-      kuis: 0,     // Screen 6 (detik)
-    },
-    demoInteractions: 0,
-    simMetrics: {
-      totalComparisons: 0,
-      validSwaps: 0,
-      adjacencyErrors: 0,
-      unnecessarySwaps: 0,
-      hintsUsed: 0,
-      completedSorts: 0,
-    },
-    questionStats: TOPIC_LABELS.map((topic, idx) => ({
-      qIndex: idx,
-      topic,
-      attempts: 0,
-      correct: 0,
-      wrong: 0,
-    })),
-    quizAttempts: [], // { attemptNo, timestamp, durationSec, correctCount, totalQuestions, score }
-    reflections: [],  // { timestamp, text }
-  };
-}
-
-function loadAnalyticsData() {
-  try {
-    const raw = localStorage.getItem(LA_STORAGE_KEY);
-    if (!raw) {
-      const initial = createDefaultAnalyticsState();
-      saveAnalyticsData(initial);
-      return initial;
-    }
-    const parsed = JSON.parse(raw);
-    const base = createDefaultAnalyticsState();
-    return {
-      ...base,
-      ...parsed,
-      timeOnTask: { ...base.timeOnTask, ...(parsed.timeOnTask || {}) },
-      simMetrics: { ...base.simMetrics, ...(parsed.simMetrics || {}) },
-      questionStats: Array.isArray(parsed.questionStats) && parsed.questionStats.length === 5
-        ? parsed.questionStats
-        : base.questionStats,
-      quizAttempts: Array.isArray(parsed.quizAttempts) ? parsed.quizAttempts : [],
-      reflections: Array.isArray(parsed.reflections) ? parsed.reflections : [],
-      visitedModules: Array.isArray(parsed.visitedModules) ? parsed.visitedModules : [],
-    };
-  } catch {
-    return createDefaultAnalyticsState();
-  }
-}
-
-function saveAnalyticsData(data) {
-  try {
-    localStorage.setItem(LA_STORAGE_KEY, JSON.stringify(data));
-  } catch {
-    // Storage quota or private mode ignored
-  }
-}
-
-let analyticsData = loadAnalyticsData();
-let activeScreenTimestamp = Date.now();
-let quizStartTimestamp = Date.now();
-let quizAttemptRecorded = false;
-
-function incrementSessionOnLoad() {
-  const sessionFlag = sessionStorage.getItem('bubbleSort_activeSession');
-  if (!sessionFlag) {
-    sessionStorage.setItem('bubbleSort_activeSession', '1');
-    analyticsData.sessionCount = (analyticsData.sessionCount || 0) + 1;
-    saveAnalyticsData(analyticsData);
-  }
-}
-
-function flushActiveTimeOnTask() {
-  const now = Date.now();
-  const elapsedSec = Math.floor((now - activeScreenTimestamp) / 1000);
-  if (elapsedSec <= 0) return;
-
-  activeScreenTimestamp = now;
-  if (document.visibilityState === 'hidden') return;
-
-  if (currentScreen === 3 || currentScreen === 4) {
-    analyticsData.timeOnTask.materi += elapsedSec;
-    saveAnalyticsData(analyticsData);
-  } else if (currentScreen === 5) {
-    analyticsData.timeOnTask.simulasi += elapsedSec;
-    saveAnalyticsData(analyticsData);
-  } else if (currentScreen === 6) {
-    analyticsData.timeOnTask.kuis += elapsedSec;
-    saveAnalyticsData(analyticsData);
-  }
-}
-
-function formatDuration(seconds) {
-  const sec = Math.max(0, Math.round(seconds));
-  if (sec < 60) return `${sec} dtk`;
-  const mins = Math.floor(sec / 60);
-  const rem = sec % 60;
-  return rem > 0 ? `${mins}m ${rem}d` : `${mins} mnt`;
-}
-
-// ==========================================
-// 4. GLOBAL STATE & NAVIGATION
+// 3. GLOBAL STATE & NAVIGATION
 // ==========================================
 let currentScreen = 1;
-const visitedScreens = new Set([1, ...(analyticsData.visitedModules || [])]);
+const visitedScreens = new Set([1]);
 
 function navigateTo(screenId) {
   const targetId = Number(screenId);
-  if (targetId < 1 || targetId > 7) return;
-
-  flushActiveTimeOnTask();
-
-  currentScreen = targetId;
-  activeScreenTimestamp = Date.now();
-  visitedScreens.add(targetId);
-
-  if ([3, 4, 5, 6].includes(targetId)) {
-    if (!analyticsData.visitedModules.includes(targetId)) {
-      analyticsData.visitedModules.push(targetId);
-      saveAnalyticsData(analyticsData);
+  if (targetId < 1 || targetId > 6) return;
+  if (!analytics.studentId && targetId !== 1) {
+    const errorBox = document.getElementById('student-id-error');
+    if (errorBox) {
+      errorBox.textContent = 'Masukkan kode peserta anonim terlebih dahulu, lalu tekan Mulai Belajar.';
+      errorBox.classList.remove('hidden');
     }
+    return;
   }
 
-  if (targetId === 6 && !quizAttemptRecorded) {
-    quizStartTimestamp = Date.now();
+  const previousScreen = currentScreen;
+  currentScreen = targetId;
+  visitedScreens.add(targetId);
+  if (analytics.studentId && targetId !== previousScreen) analytics.setScreen(targetId);
+  if (analytics.studentId && targetId === 6 && !quizAttemptLogged) {
+    quizAttemptStartedAt = Date.now();
+    quizQuestionStartedAt = Date.now();
+    analytics.track('quiz_started', { attempt: quizAttempt });
+    quizAttemptLogged = true;
   }
 
+  // Update DOM screens
   document.querySelectorAll('.screen-view').forEach((section) => {
     section.classList.remove('active');
   });
@@ -354,6 +239,7 @@ function navigateTo(screenId) {
     targetSection.classList.add('active');
   }
 
+  // Update Navbar indicators (Desktop and Mobile)
   document.querySelectorAll('.nav-screen-btn').forEach((btn) => {
     const target = Number(btn.getAttribute('data-nav-target'));
     const indicator = btn.querySelector('.nav-active-indicator');
@@ -368,23 +254,23 @@ function navigateTo(screenId) {
     }
   });
 
+  // Smooth scroll mobile nav into view if active
   const activeMobileBtn = document.querySelector(`.mobile-nav-bar [data-nav-target="${targetId}"]`);
   if (activeMobileBtn) {
     activeMobileBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
   }
 
+  // Update Menu badges
   updateMenuBadges();
 
+  // Screen-specific triggers
   if (targetId === 1) {
     startHeroDemo();
   } else if (heroTimer) {
     clearTimeout(heroTimer);
   }
 
-  if (targetId === 7) {
-    renderAnalyticsDashboard();
-  }
-
+  // Scroll to top
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -392,16 +278,19 @@ function updateMenuBadges() {
   const completedCount = [3, 4, 5, 6].filter((id) => visitedScreens.has(id)).length;
   const progressPercent = Math.round((completedCount / 4) * 100);
 
+  // Top bar
   const topProgressBar = document.getElementById('top-progress-bar');
   const topProgressText = document.getElementById('top-progress-text');
   if (topProgressBar) topProgressBar.style.width = `${progressPercent}%`;
   if (topProgressText) topProgressText.textContent = `${progressPercent}%`;
 
+  // Menu summary
   const menuLabel = document.getElementById('menu-completed-label');
   const menuCircle = document.getElementById('menu-completed-circle');
   if (menuLabel) menuLabel.textContent = `${completedCount} dari 4 Modul Selesai`;
   if (menuCircle) menuCircle.textContent = `${progressPercent}%`;
 
+  // Badges on cards
   [3, 4, 5, 6].forEach((id) => {
     const badge = document.getElementById(`badge-screen-${id}`);
     if (!badge) return;
@@ -416,11 +305,9 @@ function updateMenuBadges() {
 }
 
 function resetAll() {
-  currentScreen = 1;
+  analytics.track('module_reset', { module: 'Seluruh Modul' });
   visitedScreens.clear();
   visitedScreens.add(1);
-  analyticsData.visitedModules = [];
-  saveAnalyticsData(analyticsData);
   navigateTo(1);
   resetSimulation();
   resetPass1Demo();
@@ -429,7 +316,7 @@ function resetAll() {
 }
 
 // ==========================================
-// 5. LAYAR 1: HERO ANIMATED BAR PREVIEW
+// 4. LAYAR 1: HERO ANIMATED BAR PREVIEW
 // ==========================================
 let heroArray = [42, 18, 75, 29, 63, 10];
 let heroCompare = null;
@@ -506,7 +393,7 @@ function startHeroDemo() {
 }
 
 // ==========================================
-// 6. LAYAR 4: PASS 1 STEP-BY-STEP DEMO
+// 5. LAYAR 4: PASS 1 STEP-BY-STEP DEMO
 // ==========================================
 const pass1Steps = [
   {
@@ -642,6 +529,7 @@ function renderDemoBars() {
     })
     .join('');
 
+  // Update Status UI
   const counter = document.getElementById('demo-step-counter');
   const badge = document.getElementById('demo-action-badge');
   const expText = document.getElementById('demo-explanation-text');
@@ -662,8 +550,6 @@ function renderDemoBars() {
 
 function playPass1Demo() {
   demoIsPlaying = true;
-  analyticsData.demoInteractions++;
-  saveAnalyticsData(analyticsData);
   updateDemoPlayButton();
 
   function tick() {
@@ -714,7 +600,7 @@ function updateDemoPlayButton() {
 }
 
 // ==========================================
-// 7. LAYAR 5: SIMULASI INTERAKTIF (SANDBOX)
+// 6. LAYAR 5: SIMULASI INTERAKTIF (SANDBOX)
 // ==========================================
 let simArray = [5, 2, 8, 1, 9];
 let simSelectedIdx = null;
@@ -772,6 +658,7 @@ function renderSimBars() {
     })
     .join('');
 
+  // Re-bind click event to each bar item
   container.querySelectorAll('.sim-bar-item').forEach((item) => {
     item.onclick = (e) => {
       e.stopPropagation();
@@ -780,6 +667,7 @@ function renderSimBars() {
     };
   });
 
+  // Update counters and displays
   const stepCount = document.getElementById('sim-step-counter');
   const swapCount = document.getElementById('sim-swap-counter');
   const arrayDisplay = document.getElementById('sim-array-display');
@@ -800,6 +688,7 @@ function renderSimBars() {
     }
   }
 
+  // Progression Gate button
   if (proceedBtn) {
     if (isSorted) {
       proceedBtn.disabled = false;
@@ -817,7 +706,9 @@ function handleSimBarClick(idx) {
   simHintPair = null;
 
   if (simSelectedIdx === null) {
+    // Select first bar
     simSelectedIdx = idx;
+    analytics.track('simulation_select', { index: idx, value: simArray[idx] });
     soundFX.playBubble(480);
     setSimFeedback(
       'info',
@@ -832,6 +723,8 @@ function handleSimBarClick(idx) {
   }
 
   if (simSelectedIdx === idx) {
+    // Deselect if clicked same bar
+    analytics.track('simulation_deselect', { index: idx, value: simArray[idx] });
     simSelectedIdx = null;
     soundFX.playBubble(350);
     setSimFeedback('info', 'Pemilihan dibatalkan. Klik balok mana pun untuk mulai membandingkan.');
@@ -839,12 +732,15 @@ function handleSimBarClick(idx) {
     return;
   }
 
-  // Check adjacency rule of Bubble Sort & record Learning Data
+  // Check adjacency rule of Bubble Sort
   const diff = Math.abs(simSelectedIdx - idx);
   if (diff !== 1) {
-    analyticsData.simMetrics.adjacencyErrors++;
-    saveAnalyticsData(analyticsData);
-
+    analytics.track('simulation_invalid_pair', {
+      firstIndex: simSelectedIdx,
+      secondIndex: idx,
+      indexDistance: diff,
+      array: simArray.join(',')
+    });
     soundFX.playWarning();
     setSimFeedback(
       'warning',
@@ -855,24 +751,23 @@ function handleSimBarClick(idx) {
     return;
   }
 
+  // Perform adjacent comparison
+  const wasSorted = checkIsSorted(simArray);
   simStepCount++;
-  analyticsData.simMetrics.totalComparisons++;
-
   const leftIdx = Math.min(simSelectedIdx, idx);
   const rightIdx = Math.max(simSelectedIdx, idx);
   const leftVal = simArray[leftIdx];
   const rightVal = simArray[rightIdx];
 
-  if (leftVal > rightVal) {
+  const shouldSwap = leftVal > rightVal;
+  if (shouldSwap) {
     soundFX.playSwap();
     simArray[leftIdx] = rightVal;
     simArray[rightIdx] = leftVal;
     simSwapCount++;
-    analyticsData.simMetrics.validSwaps++;
 
     const isNowSorted = checkIsSorted(simArray);
     if (isNowSorted) {
-      analyticsData.simMetrics.completedSorts++;
       soundFX.playSuccess();
       triggerConfetti();
       setSimFeedback(
@@ -886,7 +781,6 @@ function handleSimBarClick(idx) {
       );
     }
   } else {
-    analyticsData.simMetrics.unnecessarySwaps++;
     soundFX.playBubble(400);
     setSimFeedback(
       'info',
@@ -894,8 +788,25 @@ function handleSimBarClick(idx) {
     );
   }
 
-  saveAnalyticsData(analyticsData);
   simSelectedIdx = null;
+  const isNowSorted = checkIsSorted(simArray);
+  analytics.track('simulation_compare', {
+    step: simStepCount,
+    leftIndex: leftIdx,
+    rightIndex: rightIdx,
+    leftValueBefore: leftVal,
+    rightValueBefore: rightVal,
+    swapped: shouldSwap,
+    swapCount: simSwapCount,
+    arrayAfter: simArray.join(',')
+  });
+  if (!wasSorted && isNowSorted) {
+    analytics.track('simulation_completed', {
+      totalComparisons: simStepCount,
+      totalSwaps: simSwapCount,
+      sortedArray: simArray.join(',')
+    });
+  }
   renderSimBars();
 }
 
@@ -934,6 +845,7 @@ function randomizeSimArray() {
   simSwapCount = 0;
   simStepCount = 0;
   simHintPair = null;
+  analytics.track('simulation_randomized', { array: simArray.join(',') });
   soundFX.playBubble(450);
   setSimFeedback('info', `Larik baru diacak: [${simArray.join(', ')}]. Mulai bandingkan elemen berpasangan!`);
   renderSimBars();
@@ -946,15 +858,13 @@ function resetSimulation() {
   simSwapCount = 0;
   simStepCount = 0;
   simHintPair = null;
+  analytics.track('simulation_reset', { array: simArray.join(',') });
   soundFX.playBubble(400);
   setSimFeedback('info', 'Larik direset ke kondisi contoh [5, 2, 8, 1, 9].');
   renderSimBars();
 }
 
 function provideSimHint() {
-  analyticsData.simMetrics.hintsUsed++;
-  saveAnalyticsData(analyticsData);
-
   soundFX.playBubble(520);
   for (let i = 0; i < simArray.length - 1; i++) {
     if (simArray[i] > simArray[i + 1]) {
@@ -970,6 +880,7 @@ function provideSimHint() {
     }
   }
 
+  analytics.track('simulation_hint_used', { result: 'already_sorted' });
   setSimFeedback('success', 'Larik sudah terurut sempurna! Tidak ada pasangan yang perlu ditukar lagi.');
 }
 
@@ -981,7 +892,7 @@ function checkIsSorted(arr) {
 }
 
 // ==========================================
-// 8. LAYAR 6: KUIS & EVALUASI
+// 7. LAYAR 6: KUIS & EVALUASI
 // ==========================================
 const quizQuestions = [
   {
@@ -1011,7 +922,7 @@ const quizQuestions = [
       'Benar! Untuk urutan menaik (kecil ke besar), jika elemen kiri lebih besar dari elemen kanan (arr[j] > arr[j+1]), maka posisinya salah dan harus segera ditukar.',
   },
   {
-    topic: 'Hasil Setiap Pass',
+    topic: 'Hasil Setiap Putaran (Pass)',
     question: 'Setelah putaran pertama (Pass 1) pada array berukuran n selesai, elemen apakah yang dijamin menempati posisi akhirnya yang benar?',
     options: [
       'Elemen dengan nilai terkecil pada indeks ke-0.',
@@ -1024,7 +935,7 @@ const quizQuestions = [
       'Tepat sekali! Pada akhir Pass 1, elemen dengan nilai terbesar akan "mengapung" ke posisi paling akhir dari array (indeks n - 1).',
   },
   {
-    topic: 'Kompleksitas O(n²)',
+    topic: 'Analisis Kompleksitas',
     question: 'Berapakah kompleksitas waktu terburuk (Worst-case Time Complexity) dari algoritma Bubble Sort?',
     options: ['O(1)', 'O(log n)', 'O(n)', 'O(n²)'],
     correctIndex: 3,
@@ -1032,7 +943,7 @@ const quizQuestions = [
       'Tepat! Karena terdapat dua perulangan bersarang (nested loops) yang masing-masing berjalan hingga mendekati n kali, kompleksitas waktu kasus terburuk dan rata-ratanya adalah O(n²).',
   },
   {
-    topic: 'Analogi Gelembung',
+    topic: 'Karakteristik & Analogi',
     question: 'Mengapa algoritma ini dinamakan "Bubble Sort" (Pengurutan Gelembung)?',
     options: [
       'Karena memori yang digunakan membesar dan meletup seperti gelembung sabun.',
@@ -1050,6 +961,10 @@ let quizCurrentIdx = 0;
 let quizSelectedOpt = null;
 let quizHasChecked = false;
 let quizUserAnswers = new Array(quizQuestions.length).fill(null);
+let quizAttempt = 1;
+let quizAttemptStartedAt = Date.now();
+let quizQuestionStartedAt = Date.now();
+let quizAttemptLogged = false;
 
 function renderCurrentQuestion() {
   const q = quizQuestions[quizCurrentIdx];
@@ -1163,16 +1078,18 @@ function handleCheckQuizAnswer() {
   else soundFX.playWarning();
 
   quizUserAnswers[quizCurrentIdx] = quizSelectedOpt;
-
-  // Record per-question Learning Data
-  const qStat = analyticsData.questionStats[quizCurrentIdx];
-  if (qStat) {
-    qStat.attempts++;
-    if (isCorrect) qStat.correct++;
-    else qStat.wrong++;
-    saveAnalyticsData(analyticsData);
-  }
-
+  const currentQuestion = quizQuestions[quizCurrentIdx];
+  analytics.track('quiz_answer', {
+    attempt: quizAttempt,
+    questionId: `Q${quizCurrentIdx + 1}`,
+    questionNumber: quizCurrentIdx + 1,
+    topic: currentQuestion.topic,
+    selectedIndex: quizSelectedOpt,
+    selectedAnswer: currentQuestion.options[quizSelectedOpt],
+    isCorrect,
+    correctIndex: currentQuestion.correctIndex,
+    durationSeconds: Math.max(0, Math.round((Date.now() - quizQuestionStartedAt) / 1000))
+  });
   renderCurrentQuestion();
 }
 
@@ -1181,6 +1098,7 @@ function handleNextQuizQuestion() {
     quizCurrentIdx++;
     quizSelectedOpt = null;
     quizHasChecked = false;
+    quizQuestionStartedAt = Date.now();
     soundFX.playBubble(440);
     renderCurrentQuestion();
   } else {
@@ -1203,28 +1121,33 @@ function showQuizResult() {
 
   const percentage = Math.round((correctCount / quizQuestions.length) * 100);
   const isPassed = percentage >= 80;
-
-  // Record completed quiz attempt to Learning Analytics
-  if (!quizAttemptRecorded) {
-    quizAttemptRecorded = true;
-    const durationSec = Math.max(5, Math.round((Date.now() - quizStartTimestamp) / 1000));
-    const nowStr = new Date().toLocaleString('id-ID', {
-      day: '2-digit',
-      month: 'short',
-      hour: '2-digit',
-      minute: '2-digit',
-    });
-
-    analyticsData.quizAttempts.push({
-      attemptNo: analyticsData.quizAttempts.length + 1,
-      timestamp: nowStr,
-      durationSec,
-      correctCount,
-      totalQuestions: quizQuestions.length,
-      score: percentage,
-    });
-    saveAnalyticsData(analyticsData);
+  const wrongTopics = quizQuestions
+    .filter((question, index) => quizUserAnswers[index] !== question.correctIndex)
+    .map((question) => question.topic);
+  const recommendationMap = {
+    'Prinsip Dasar': 'Ulangi materi konsep dasar Bubble Sort dan perhatikan bahwa elemen yang dibandingkan harus bersebelahan.',
+    'Kondisi Swap': 'Pelajari kembali aturan arr[j] > arr[j+1] untuk pengurutan menaik, lalu praktikkan beberapa pasangan angka.',
+    'Hasil Setiap Putaran (Pass)': 'Buka kembali animasi Pass 1 dan amati bagaimana nilai terbesar berpindah ke indeks paling kanan.',
+    'Analisis Kompleksitas': 'Baca ulang bagian kompleksitas waktu dan hubungan dua perulangan bersarang dengan O(n²).',
+    'Karakteristik & Analogi': 'Pelajari kembali analogi gelembung: nilai terbesar bergerak bertahap menuju ujung kanan.'
+  };
+  const recommendationList = document.getElementById('result-recommendations-list');
+  if (recommendationList) {
+    const recommendations = wrongTopics.length
+      ? [...new Set(wrongTopics)].map((topic) => recommendationMap[topic] || `Ulangi materi ${topic}.`)
+      : ['Pertahankan pemahaman dengan mencoba simulasi menggunakan susunan angka yang berbeda.', 'Kamu dapat melanjutkan ke materi berikutnya setelah meninjau kembali rangkuman.'];
+    recommendationList.innerHTML = recommendations.map((item) => `<li class="flex gap-2"><span class="text-sky-400">•</span><span>${item}</span></li>`).join('');
   }
+
+  analytics.track('quiz_completed', {
+    attempt: quizAttempt,
+    correctCount,
+    totalQuestions: quizQuestions.length,
+    score: percentage,
+    passed: isPassed,
+    durationSeconds: Math.max(0, Math.round((Date.now() - quizAttemptStartedAt) / 1000)),
+    wrongTopics: [...new Set(wrongTopics)].join('; ')
+  });
 
   const pText = document.getElementById('result-percentage-text');
   const correctLabel = document.getElementById('result-correct-label');
@@ -1265,28 +1188,41 @@ function showQuizResult() {
 
     if (actions) {
       actions.innerHTML = `
-        <button id="btn-result-finish" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-xs font-semibold rounded-xl bg-gradient-to-r from-emerald-500 to-sky-500 hover:from-emerald-400 hover:to-sky-400 text-white shadow-lg shadow-emerald-500/25 transition-all cursor-pointer">
-          <span>Selesai &amp; Sertifikat</span>
+        <button id="btn-result-finish" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 sm:py-4 text-xs sm:text-sm font-semibold rounded-xl bg-gradient-to-r from-emerald-500 to-sky-500 hover:from-emerald-400 hover:to-sky-400 text-white shadow-lg shadow-emerald-500/25 transition-all cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-3.138-3.138z"/></svg>
+          <span>Selesai & Sertifikat Kelulusan</span>
         </button>
-        <button id="btn-result-analytics" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-3 text-xs font-semibold text-indigo-200 bg-indigo-950/80 hover:bg-indigo-900 border border-indigo-700 rounded-xl transition-colors cursor-pointer">
-          <span>Lihat Dashboard Analytics</span>
-        </button>
-        <button id="btn-result-retake" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-3 text-xs font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-xl transition-colors cursor-pointer">
+        <button id="btn-result-retake" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-6 py-3.5 sm:py-4 text-xs sm:text-sm font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-xl transition-colors cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
           <span>Uji Kuis Lagi</span>
         </button>
       `;
 
-      document.getElementById('btn-result-finish').onclick = () => {
-        soundFX.playSuccess();
-        document.getElementById('modal-completion')?.classList.remove('hidden');
-      };
-      document.getElementById('btn-result-analytics').onclick = () => {
-        soundFX.playBubble(480);
-        navigateTo(7);
-      };
-      document.getElementById('btn-result-retake').onclick = () => resetQuizState();
+      const finishBtn = document.getElementById('btn-result-finish');
+      if (finishBtn) {
+        finishBtn.onclick = () => {
+          soundFX.playSuccess();
+          const modal = document.getElementById('modal-completion');
+          if (modal) modal.classList.remove('hidden');
+        };
+      }
+
+      const retakeBtn = document.getElementById('btn-result-retake');
+      if (retakeBtn) {
+        retakeBtn.onclick = () => {
+          quizAttempt += 1;
+          quizAttemptStartedAt = Date.now();
+          quizQuestionStartedAt = Date.now();
+          quizAttemptLogged = false;
+          analytics.track('quiz_retake', { attempt: quizAttempt });
+          resetQuizState();
+          analytics.track('quiz_started', { attempt: quizAttempt });
+          quizAttemptLogged = true;
+        };
+      }
     }
   } else {
+    // Score < 80%
     soundFX.playWarning();
     if (scoreRing) {
       scoreRing.className = 'w-24 h-24 sm:w-32 sm:h-32 rounded-full border-4 flex flex-col items-center justify-center p-2 mb-4 border-amber-500 bg-amber-950/40 text-amber-400 shadow-xl shadow-amber-500/20';
@@ -1304,31 +1240,42 @@ function showQuizResult() {
     if (title) title.textContent = 'Tetap Semangat! Jangan Berkecil Hati';
     if (msg) {
       msg.textContent =
-        'Pemahaman algoritma pengurutan memerlukan visualisasi yang berulang. Buka Dashboard Analytics untuk melihat topik soal yang perlu diperdalam atau ulangi materi konsep.';
+        'Pemahaman algoritma pengurutan memerlukan visualisasi yang berulang. Silakan buka kembali materi konsep untuk memperkuat pemahaman langkah perbandingan dan pertukaran.';
     }
 
     if (actions) {
       actions.innerHTML = `
-        <button id="btn-result-analytics" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-6 py-3 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-500 rounded-xl shadow-lg shadow-indigo-500/20 transition-colors cursor-pointer">
-          <span>Analisis Kesalahan di Dashboard</span>
-        </button>
-        <button id="btn-result-repeat-theory" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 text-xs font-semibold rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-bold transition-all cursor-pointer">
+        <button id="btn-result-repeat-theory" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5 sm:py-4 text-xs sm:text-sm font-semibold rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-bold shadow-lg shadow-amber-500/25 transition-all cursor-pointer">
+          <svg class="w-4 h-4 text-slate-950" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
           <span>Ulangi Materi (Layar 4)</span>
         </button>
-        <button id="btn-result-retake" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-5 py-3 text-xs font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-xl transition-colors cursor-pointer">
+        <button id="btn-result-retake" class="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-6 py-3.5 sm:py-4 text-xs sm:text-sm font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-xl transition-colors cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
           <span>Coba Kuis Lagi</span>
         </button>
       `;
 
-      document.getElementById('btn-result-analytics').onclick = () => {
-        soundFX.playBubble(480);
-        navigateTo(7);
-      };
-      document.getElementById('btn-result-repeat-theory').onclick = () => {
-        soundFX.playBubble(420);
-        navigateTo(4);
-      };
-      document.getElementById('btn-result-retake').onclick = () => resetQuizState();
+      const repeatBtn = document.getElementById('btn-result-repeat-theory');
+      if (repeatBtn) {
+        repeatBtn.onclick = () => {
+          soundFX.playBubble(420);
+          navigateTo(4);
+        };
+      }
+
+      const retakeBtn = document.getElementById('btn-result-retake');
+      if (retakeBtn) {
+        retakeBtn.onclick = () => {
+          quizAttempt += 1;
+          quizAttemptStartedAt = Date.now();
+          quizQuestionStartedAt = Date.now();
+          quizAttemptLogged = false;
+          analytics.track('quiz_retake', { attempt: quizAttempt });
+          resetQuizState();
+          analytics.track('quiz_started', { attempt: quizAttempt });
+          quizAttemptLogged = true;
+        };
+      }
     }
   }
 }
@@ -1337,596 +1284,25 @@ function resetQuizState() {
   quizCurrentIdx = 0;
   quizSelectedOpt = null;
   quizHasChecked = false;
-  quizAttemptRecorded = false;
-  quizStartTimestamp = Date.now();
   quizUserAnswers = new Array(quizQuestions.length).fill(null);
+  quizAttemptStartedAt = Date.now();
+  quizQuestionStartedAt = Date.now();
+  quizAttemptLogged = false;
   soundFX.playBubble(400);
 
   const activeView = document.getElementById('quiz-active-view');
   const resultView = document.getElementById('quiz-result-view');
   const counterBox = document.getElementById('quiz-question-counter-box');
-  const reflectionForm = document.getElementById('reflection-form');
-  const reflectionSuccess = document.getElementById('reflection-success-box');
 
   if (activeView) activeView.classList.remove('hidden');
   if (resultView) resultView.classList.add('hidden');
   if (counterBox) counterBox.classList.remove('hidden');
-  if (reflectionForm) reflectionForm.classList.remove('hidden');
-  if (reflectionSuccess) reflectionSuccess.classList.add('hidden');
 
   renderCurrentQuestion();
 }
 
 // ==========================================
-// 9. LAYAR 7: RENDER DASHBOARD ANALYTICS
-// ==========================================
-function renderAnalyticsDashboard() {
-  flushActiveTimeOnTask();
-
-  // 1. DESCRIPTIVE METRICS
-  const completedModulesCount = [3, 4, 5, 6].filter((id) => visitedScreens.has(id)).length;
-  const completionPct = Math.round((completedModulesCount / 4) * 100);
-
-  const attempts = analyticsData.quizAttempts;
-  const totalAttempts = attempts.length;
-  const avgScore = totalAttempts
-    ? Math.round(attempts.reduce((sum, a) => sum + a.score, 0) / totalAttempts)
-    : null;
-  const bestScore = totalAttempts
-    ? Math.max(...attempts.map((a) => a.score))
-    : null;
-
-  const tMateri = analyticsData.timeOnTask.materi || 0;
-  const tSim = analyticsData.timeOnTask.simulasi || 0;
-  const tKuis = analyticsData.timeOnTask.kuis || 0;
-  const totalTime = tMateri + tSim + tKuis;
-
-  const sim = analyticsData.simMetrics;
-  const simTotalActions = sim.totalComparisons + sim.adjacencyErrors;
-  const simValidActions = sim.totalComparisons - sim.unnecessarySwaps;
-  const simAccuracyPct = simTotalActions > 0
-    ? Math.max(0, Math.round((simValidActions / simTotalActions) * 100))
-    : null;
-
-  // Populate KPI Cards
-  const sessionBadge = document.getElementById('la-session-badge');
-  if (sessionBadge) sessionBadge.textContent = `Sesi Belajar: ${analyticsData.sessionCount}x`;
-
-  const kpiCompText = document.getElementById('la-kpi-completion-text');
-  const kpiCompBar = document.getElementById('la-kpi-completion-bar');
-  const kpiCompSub = document.getElementById('la-kpi-completion-sub');
-  if (kpiCompText) kpiCompText.textContent = `${completionPct}%`;
-  if (kpiCompBar) kpiCompBar.style.width = `${completionPct}%`;
-  if (kpiCompSub) kpiCompSub.textContent = `${completedModulesCount} dari 4 topik dibuka`;
-
-  const kpiAvg = document.getElementById('la-kpi-avg-score');
-  const kpiBest = document.getElementById('la-kpi-best-score');
-  const kpiAttSub = document.getElementById('la-kpi-attempts-sub');
-  if (kpiAvg) {
-    kpiAvg.textContent = avgScore !== null ? `${avgScore}%` : '-';
-    kpiAvg.className = `text-2xl font-extrabold font-mono tabular-nums ${
-      avgScore === null ? 'text-slate-400' : avgScore >= 80 ? 'text-emerald-400' : 'text-amber-400'
-    }`;
-  }
-  if (kpiBest) kpiBest.textContent = bestScore !== null ? `Tertinggi: ${bestScore}%` : 'Tertinggi: -';
-  if (kpiAttSub) {
-    kpiAttSub.textContent = totalAttempts > 0
-      ? `Total ${totalAttempts} percobaan evaluasi`
-      : 'Belum ada percobaan kuis';
-  }
-
-  const kpiTime = document.getElementById('la-kpi-total-time');
-  const kpiTimeBreak = document.getElementById('la-kpi-time-breakdown');
-  if (kpiTime) kpiTime.textContent = formatDuration(totalTime);
-  if (kpiTimeBreak) {
-    kpiTimeBreak.textContent = `Materi: ${formatDuration(tMateri)} · Simulasi: ${formatDuration(tSim)} · Kuis: ${formatDuration(tKuis)}`;
-  }
-
-  const kpiSimAcc = document.getElementById('la-kpi-sim-accuracy');
-  const kpiSimHints = document.getElementById('la-kpi-sim-hints');
-  const kpiSimSub = document.getElementById('la-kpi-sim-sub');
-  if (kpiSimAcc) kpiSimAcc.textContent = simAccuracyPct !== null ? `${simAccuracyPct}%` : '-';
-  if (kpiSimHints) kpiSimHints.textContent = `Hint: ${sim.hintsUsed}x`;
-  if (kpiSimSub) {
-    const totalSimErrors = sim.adjacencyErrors + sim.unnecessarySwaps;
-    kpiSimSub.textContent = `${Math.max(0, simValidActions)} langkah tepat · ${totalSimErrors} kesalahan`;
-  }
-
-  // 2. RENDER LINE CHART (QUIZ SCORE PROGRESSION)
-  renderLineChart(attempts);
-
-  // 3. RENDER BAR CHART (TOPIC ACCURACY)
-  renderBarChart(analyticsData.questionStats);
-
-  // 4. RENDER DONUT CHART (SIMULATION PROPORTION)
-  renderDonutChart(sim);
-
-  // 5. DIAGNOSTIC & PRESCRIPTIVE ANALYTICS
-  renderDiagnosticAndRecommendations({
-    completionPct,
-    totalAttempts,
-    avgScore,
-    bestScore,
-    tMateri,
-    tSim,
-    sim,
-    questionStats: analyticsData.questionStats,
-  });
-
-  // 6. TABLE & REFLECTIONS
-  renderAttemptsTable(attempts);
-  renderReflectionsLog(analyticsData.reflections);
-}
-
-function renderLineChart(attempts) {
-  const container = document.getElementById('la-line-chart-container');
-  const trendLabel = document.getElementById('la-trend-label');
-  if (!container) return;
-
-  if (!attempts || attempts.length === 0) {
-    container.innerHTML = `
-      <div class="text-center space-y-1">
-        <p class="text-xs text-slate-400">Belum ada data skor kuis.</p>
-        <p class="text-[11px] text-slate-500">Kerjakan kuis di Layar 6 atau klik "Muat Data Contoh".</p>
-      </div>
-    `;
-    if (trendLabel) trendLabel.textContent = 'Menunggu data kuis';
-    return;
-  }
-
-  const width = 320;
-  const height = 140;
-  const padLeft = 28;
-  const padRight = 16;
-  const padTop = 16;
-  const padBottom = 24;
-  const plotW = width - padLeft - padRight;
-  const plotH = height - padTop - padBottom;
-
-  const points = attempts.map((att, idx) => {
-    const x = attempts.length === 1
-      ? padLeft + plotW / 2
-      : padLeft + (idx / (attempts.length - 1)) * plotW;
-    const y = padTop + plotH - (att.score / 100) * plotH;
-    return { x, y, score: att.score, label: `P${att.attemptNo}` };
-  });
-
-  const kkmY = padTop + plotH - 0.8 * plotH;
-  const polylinePoints = points.map((p) => `${p.x},${p.y}`).join(' ');
-
-  const circlesSvg = points
-    .map(
-      (p) => `
-      <circle cx="${p.x}" cy="${p.y}" r="4.5" fill="#0F172A" stroke="#38BDF8" stroke-width="2.5" />
-      <text x="${p.x}" y="${p.y - 8}" text-anchor="middle" fill="#E2E8F0" font-size="9" font-family="JetBrains Mono">${p.score}%</text>
-      <text x="${p.x}" y="${height - 6}" text-anchor="middle" fill="#94A3B8" font-size="9" font-family="JetBrains Mono">${p.label}</text>
-    `
-    )
-    .join('');
-
-  container.innerHTML = `
-    <svg viewBox="0 0 ${width} ${height}" class="w-full h-full overflow-visible">
-      <!-- Grid lines -->
-      <line x1="${padLeft}" y1="${padTop}" x2="${width - padRight}" y2="${padTop}" stroke="#1E293B" stroke-width="1" />
-      <line x1="${padLeft}" y1="${padTop + plotH / 2}" x2="${width - padRight}" y2="${padTop + plotH / 2}" stroke="#1E293B" stroke-width="1" />
-      <line x1="${padLeft}" y1="${padTop + plotH}" x2="${width - padRight}" y2="${padTop + plotH}" stroke="#334155" stroke-width="1" />
-      <!-- KKM 80% Dashed Line -->
-      <line x1="${padLeft}" y1="${kkmY}" x2="${width - padRight}" y2="${kkmY}" stroke="#10B981" stroke-width="1" stroke-dasharray="3,3" />
-      <text x="${padLeft - 4}" y="${padTop + 3}" text-anchor="end" fill="#64748B" font-size="8" font-family="JetBrains Mono">100</text>
-      <text x="${padLeft - 4}" y="${kkmY + 3}" text-anchor="end" fill="#10B981" font-size="8" font-family="JetBrains Mono">80</text>
-      <text x="${padLeft - 4}" y="${padTop + plotH}" text-anchor="end" fill="#64748B" font-size="8" font-family="JetBrains Mono">0</text>
-      <!-- Trend Line -->
-      ${points.length > 1 ? `<polyline fill="none" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${polylinePoints}" />` : ''}
-      ${circlesSvg}
-    </svg>
-  `;
-
-  if (trendLabel) {
-    if (attempts.length >= 2) {
-      const diff = attempts[attempts.length - 1].score - attempts[0].score;
-      if (diff > 0) trendLabel.textContent = `Tren: +${diff}% meningkat`;
-      else if (diff < 0) trendLabel.textContent = `Tren: ${diff}% menurun`;
-      else trendLabel.textContent = 'Tren: Stabil';
-    } else {
-      trendLabel.textContent = `Skor awal: ${attempts[0].score}%`;
-    }
-  }
-}
-
-function renderBarChart(questionStats) {
-  const container = document.getElementById('la-bar-chart-container');
-  if (!container) return;
-
-  container.innerHTML = questionStats
-    .map((q) => {
-      const pct = q.attempts > 0 ? Math.round((q.correct / q.attempts) * 100) : 0;
-      let barColor = 'bg-slate-700';
-      let labelColor = 'text-slate-400';
-
-      if (q.attempts > 0) {
-        if (pct >= 80) {
-          barColor = 'bg-emerald-400';
-          labelColor = 'text-emerald-400';
-        } else if (pct >= 50) {
-          barColor = 'bg-amber-400';
-          labelColor = 'text-amber-400';
-        } else {
-          barColor = 'bg-rose-400';
-          labelColor = 'text-rose-400';
-        }
-      }
-
-      return `
-        <div class="space-y-1">
-          <div class="flex items-center justify-between text-[11px]">
-            <span class="text-slate-200 font-medium truncate pr-2">S${q.qIndex + 1}. ${q.topic}</span>
-            <span class="font-mono ${labelColor} shrink-0">${q.attempts > 0 ? `${pct}% (${q.correct}/${q.attempts})` : 'Belum dijawab'}</span>
-          </div>
-          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-            <div class="h-full ${barColor} rounded-full transition-all duration-300" style="width: ${q.attempts > 0 ? Math.max(6, pct) : 0}%"></div>
-          </div>
-        </div>
-      `;
-    })
-    .join('');
-}
-
-function renderDonutChart(sim) {
-  const container = document.getElementById('la-donut-chart-container');
-  const legend = document.getElementById('la-donut-legend');
-  if (!container || !legend) return;
-
-  const validSwaps = sim.validSwaps || 0;
-  const adjErrors = sim.adjacencyErrors || 0;
-  const unnecSwaps = sim.unnecessarySwaps || 0;
-  const total = validSwaps + adjErrors + unnecSwaps;
-
-  const radius = 36;
-  const circumference = 2 * Math.PI * radius;
-
-  if (total === 0) {
-    container.innerHTML = `
-      <div class="relative w-24 h-24 flex items-center justify-center">
-        <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">
-          <circle cx="50" cy="50" r="${radius}" fill="transparent" stroke="#1E293B" stroke-width="12" />
-        </svg>
-        <span class="absolute text-xs font-mono text-slate-400">0 aksi</span>
-      </div>
-    `;
-    legend.innerHTML = `<p class="text-slate-500 text-center">Belum ada interaksi simulasi.</p>`;
-    return;
-  }
-
-  const validLen = (validSwaps / total) * circumference;
-  const unnecLen = (unnecSwaps / total) * circumference;
-  const adjLen = (adjErrors / total) * circumference;
-
-  container.innerHTML = `
-    <div class="relative w-28 h-28 flex items-center justify-center">
-      <svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">
-        <circle cx="50" cy="50" r="${radius}" fill="transparent" stroke="#1E293B" stroke-width="12" />
-        <!-- Valid Swaps (Emerald) -->
-        <circle cx="50" cy="50" r="${radius}" fill="transparent" stroke="#34D399" stroke-width="12"
-          stroke-dasharray="${validLen} ${circumference}" stroke-dashoffset="0" />
-        <!-- Unnecessary Swaps (Amber) -->
-        <circle cx="50" cy="50" r="${radius}" fill="transparent" stroke="#FBBF24" stroke-width="12"
-          stroke-dasharray="${unnecLen} ${circumference}" stroke-dashoffset="${-validLen}" />
-        <!-- Adjacency Errors (Rose) -->
-        <circle cx="50" cy="50" r="${radius}" fill="transparent" stroke="#F43F5E" stroke-width="12"
-          stroke-dasharray="${adjLen} ${circumference}" stroke-dashoffset="${-(validLen + unnecLen)}" />
-      </svg>
-      <div class="absolute text-center">
-        <span class="text-sm font-extrabold font-mono text-white block">${total}</span>
-        <span class="text-[9px] text-slate-400">Aksi</span>
-      </div>
-    </div>
-  `;
-
-  legend.innerHTML = `
-    <div class="flex items-center justify-between">
-      <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400"></span>Swap Tepat</span>
-      <span class="font-mono text-emerald-300">${validSwaps}</span>
-    </div>
-    <div class="flex items-center justify-between">
-      <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-400"></span>Sudah Terurut</span>
-      <span class="font-mono text-amber-300">${unnecSwaps}</span>
-    </div>
-    <div class="flex items-center justify-between">
-      <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-rose-400"></span>Salah Jarak Indeks</span>
-      <span class="font-mono text-rose-300">${adjErrors}</span>
-    </div>
-  `;
-}
-
-function renderDiagnosticAndRecommendations(ctx) {
-  const diagContainer = document.getElementById('la-diagnostic-list');
-  const recContainer = document.getElementById('la-recommendation-list');
-  if (!diagContainer || !recContainer) return;
-
-  const diagnostics = [];
-  const recommendations = [];
-
-  // Analyze hardest quiz topic
-  const answeredTopics = ctx.questionStats.filter((q) => q.attempts > 0);
-  const weakTopics = answeredTopics
-    .map((q) => ({ ...q, accuracy: Math.round((q.correct / q.attempts) * 100) }))
-    .filter((q) => q.accuracy < 80)
-    .sort((a, b) => a.accuracy - b.accuracy);
-
-  if (weakTopics.length > 0) {
-    const hardest = weakTopics[0];
-    diagnostics.push({
-      level: 'warning',
-      title: `Kesulitan Terdeteksi pada Topik "${hardest.topic}" (Akurasi ${hardest.accuracy}%)`,
-      desc: `Dari ${hardest.attempts} percobaan pada soal topik ini, terdapat ${hardest.wrong} jawaban kurang tepat. Konsep ini menjadi penghambat utama capaian skor.`,
-    });
-
-    const targetScreen = hardest.topic.includes('Kompleksitas') ? 3 : 4;
-    const targetLabel = targetScreen === 3 ? 'Buka Tujuan & Kompleksitas (Layar 3)' : 'Pelajari Ulang Konsep & Pass (Layar 4)';
-    recommendations.push({
-      priority: 'Prioritas Utama',
-      text: `Tinjau kembali materi "${hardest.topic}" sebelum mengulang kuis agar kesalahan yang sama tidak berulang.`,
-      navTarget: targetScreen,
-      btnText: targetLabel,
-    });
-  }
-
-  // Analyze simulation mistakes
-  if (ctx.sim.adjacencyErrors > 0) {
-    diagnostics.push({
-      level: 'warning',
-      title: `Miskonsepsi Aturan Elemen Bersebelahan (${ctx.sim.adjacencyErrors}x Kesalahan)`,
-      desc: 'Peserta didik sempat memilih dua balok yang tidak bersebelahan. Pada Bubble Sort, perbandingan hanya sah dilakukan antara indeks [j] dan [j+1].',
-    });
-    recommendations.push({
-      priority: 'Latihan Prosedural',
-      text: 'Latih kembali penukaran langkah demi langkah di Simulasi Interaktif dengan fokus pada pasangan indeks bersebelahan.',
-      navTarget: 5,
-      btnText: 'Praktik di Simulasi (Layar 5)',
-    });
-  }
-
-  if (ctx.sim.unnecessarySwaps >= 2) {
-    diagnostics.push({
-      level: 'info',
-      title: `Keraguan pada Syarat Pertukaran (${ctx.sim.unnecessarySwaps}x Klik Elemen Sudah Urut)`,
-      desc: 'Terdeteksi beberapa kali memilih pasangan yang nilainya sudah urut menaik (kiri <= kanan). Pertukaran hanya dilakukan jika nilai kiri > kanan.',
-    });
-  }
-
-  // Analyze context: high completion / fast time vs low score (Pert-13 principle)
-  if (ctx.totalAttempts > 0 && ctx.avgScore < 80 && ctx.tMateri < 25) {
-    diagnostics.push({
-      level: 'info',
-      title: 'Durasi Eksplorasi Materi Relatif Singkat',
-      desc: `Waktu belajar pada modul konsep tercatat ${formatDuration(ctx.tMateri)}, sehingga bagian animasi Pass 1 kemungkinan dilewati terlalu cepat sebelum mengerjakan kuis.`,
-    });
-    recommendations.push({
-      priority: 'Pendalaman Visual',
-      text: 'Jalankan animasi "Putar Demo" pada Layar 4 hingga Pass 1 selesai untuk mengamati pergeseran tiap elemen.',
-      navTarget: 4,
-      btnText: 'Jalankan Demo Pass 1 (Layar 4)',
-    });
-  }
-
-  // Fallback positive / initial states
-  if (diagnostics.length === 0) {
-    if (ctx.totalAttempts === 0 && ctx.sim.totalComparisons === 0) {
-      diagnostics.push({
-        level: 'neutral',
-        title: 'Belum Ada Pola Kesalahan Terdeteksi',
-        desc: 'Sistem siap menganalisis penyebab kesulitan begitu Anda mulai mencoba Simulasi Interaktif atau mengerjakan Kuis Evaluasi.',
-      });
-      recommendations.push({
-        priority: 'Langkah Awal',
-        text: 'Mulai dengan mempelajari konsep dasar dan jalankan simulasi interaktif untuk merekam profil belajar Anda.',
-        navTarget: 4,
-        btnText: 'Mulai dari Konsep (Layar 4)',
-      });
-    } else {
-      diagnostics.push({
-        level: 'good',
-        title: 'Pemahaman Konseptual & Prosedural Selaras',
-        desc: 'Tidak ditemukan kesalahan berulang yang signifikan. Akurasi langkah simulasi dan hasil evaluasi menunjukkan penguasaan materi yang baik.',
-      });
-      recommendations.push({
-        priority: 'Pengayaan',
-        text: 'Coba fitur "Acak Angka Baru" pada Simulasi Interaktif untuk menguji ketelitian pada susunan data acak tanpa menggunakan tombol Hint.',
-        navTarget: 5,
-        btnText: 'Tantangan Array Acak (Layar 5)',
-      });
-    }
-  }
-
-  diagContainer.innerHTML = diagnostics
-    .map((d) => {
-      const borderStyle =
-        d.level === 'warning'
-          ? 'border-amber-800/70 bg-amber-950/30'
-          : d.level === 'good'
-          ? 'border-emerald-800/70 bg-emerald-950/30'
-          : 'border-slate-800 bg-slate-950/70';
-      const titleColor =
-        d.level === 'warning'
-          ? 'text-amber-300'
-          : d.level === 'good'
-          ? 'text-emerald-300'
-          : 'text-sky-300';
-
-      return `
-        <div class="p-3.5 rounded-xl border ${borderStyle} space-y-1">
-          <div class="text-xs font-bold ${titleColor}">${d.title}</div>
-          <p class="text-xs text-slate-300 leading-relaxed">${d.desc}</p>
-        </div>
-      `;
-    })
-    .join('');
-
-  recContainer.innerHTML = recommendations
-    .map(
-      (r) => `
-      <div class="p-3.5 rounded-xl border border-slate-800 bg-slate-950/70 space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950 border border-emerald-800 text-emerald-300">${r.priority}</span>
-        </div>
-        <p class="text-xs text-slate-200 leading-relaxed">${r.text}</p>
-        <button data-rec-nav="${r.navTarget}" class="la-rec-btn inline-flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-semibold text-white bg-sky-600 hover:bg-sky-500 rounded-lg transition-colors cursor-pointer">
-          <span>${r.btnText}</span>
-          <span>→</span>
-        </button>
-      </div>
-    `
-    )
-    .join('');
-
-  recContainer.querySelectorAll('.la-rec-btn').forEach((btn) => {
-    btn.onclick = () => {
-      const target = Number(btn.getAttribute('data-rec-nav'));
-      soundFX.playBubble(460);
-      navigateTo(target);
-    };
-  });
-}
-
-function renderAttemptsTable(attempts) {
-  const tbody = document.getElementById('la-attempts-table-body');
-  if (!tbody) return;
-
-  if (!attempts || attempts.length === 0) {
-    tbody.innerHTML = `
-      <tr>
-        <td colspan="6" class="py-6 text-center text-slate-500 text-xs">
-          Belum ada riwayat percobaan kuis yang tercatat.
-        </td>
-      </tr>
-    `;
-    return;
-  }
-
-  tbody.innerHTML = [...attempts]
-    .reverse()
-    .map((att) => {
-      const passed = att.score >= 80;
-      const statusBadge = passed
-        ? '<span class="px-2 py-0.5 rounded-full bg-emerald-950 border border-emerald-700 text-emerald-300 text-[10px] font-semibold">Kompeten</span>'
-        : '<span class="px-2 py-0.5 rounded-full bg-amber-950 border border-amber-700 text-amber-300 text-[10px] font-semibold">Perlu Penguatan</span>';
-
-      return `
-        <tr class="hover:bg-slate-800/40 transition-colors">
-          <td class="py-2.5 px-3 font-mono font-semibold text-sky-300">#${att.attemptNo}</td>
-          <td class="py-2.5 px-3 text-slate-400">${att.timestamp}</td>
-          <td class="py-2.5 px-3 font-mono">${formatDuration(att.durationSec)}</td>
-          <td class="py-2.5 px-3 font-mono">${att.correctCount}/${att.totalQuestions}</td>
-          <td class="py-2.5 px-3 font-mono font-bold ${passed ? 'text-emerald-400' : 'text-amber-400'}">${att.score}%</td>
-          <td class="py-2.5 px-3">${statusBadge}</td>
-        </tr>
-      `;
-    })
-    .join('');
-}
-
-function renderReflectionsLog(reflections) {
-  const container = document.getElementById('la-reflections-list');
-  if (!container) return;
-
-  if (!reflections || reflections.length === 0) {
-    container.innerHTML = `
-      <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800/80 text-xs text-slate-500">
-        Belum ada catatan refleksi tersimpan.
-      </div>
-    `;
-    return;
-  }
-
-  container.innerHTML = [...reflections]
-    .reverse()
-    .map(
-      (ref) => `
-      <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1">
-        <div class="text-[10px] font-mono text-indigo-400">${ref.timestamp}</div>
-        <p class="text-xs text-slate-200 italic leading-relaxed">"${ref.text}"</p>
-      </div>
-    `
-    )
-    .join('');
-}
-
-function loadDemoAnalyticsPreset() {
-  analyticsData = {
-    sessionCount: 3,
-    visitedModules: [3, 4, 5, 6],
-    timeOnTask: {
-      materi: 145,
-      simulasi: 110,
-      kuis: 95,
-    },
-    demoInteractions: 4,
-    simMetrics: {
-      totalComparisons: 14,
-      validSwaps: 11,
-      adjacencyErrors: 2,
-      unnecessarySwaps: 3,
-      hintsUsed: 1,
-      completedSorts: 2,
-    },
-    questionStats: [
-      { qIndex: 0, topic: 'Prinsip Dasar', attempts: 2, correct: 2, wrong: 0 },
-      { qIndex: 1, topic: 'Kondisi Swap', attempts: 2, correct: 2, wrong: 0 },
-      { qIndex: 2, topic: 'Hasil Setiap Pass', attempts: 2, correct: 1, wrong: 1 },
-      { qIndex: 3, topic: 'Kompleksitas O(n²)', attempts: 2, correct: 0, wrong: 2 },
-      { qIndex: 4, topic: 'Analogi Gelembung', attempts: 2, correct: 2, wrong: 0 },
-    ],
-    quizAttempts: [
-      {
-        attemptNo: 1,
-        timestamp: '26 Nov, 19:15',
-        durationSec: 52,
-        correctCount: 3,
-        totalQuestions: 5,
-        score: 60,
-      },
-      {
-        attemptNo: 2,
-        timestamp: '27 Nov, 20:05',
-        durationSec: 43,
-        correctCount: 4,
-        totalQuestions: 5,
-        score: 80,
-      },
-    ],
-    reflections: [
-      {
-        timestamp: '27 Nov, 20:06',
-        text: 'Saya sekarang paham bahwa elemen terbesar mengapung ke ujung kanan pada setiap pass, namun saya perlu memperdalam analisis kompleksitas O(n²).',
-      },
-    ],
-  };
-
-  [1, 3, 4, 5, 6, 7].forEach((id) => visitedScreens.add(id));
-  saveAnalyticsData(analyticsData);
-  updateMenuBadges();
-  renderAnalyticsDashboard();
-  soundFX.playSuccess();
-}
-
-function exportAnalyticsJSON() {
-  const payload = {
-    exportedAt: new Date().toISOString(),
-    application: 'Media Pembelajaran Interaktif Bubble Sort',
-    analytics: analyticsData,
-  };
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'learning-analytics-bubble-sort.json';
-  a.click();
-  URL.revokeObjectURL(url);
-  soundFX.playBubble(520);
-}
-
-// ==========================================
-// 10. INITIALIZATION & EVENT LISTENERS
+// 8. INITIALIZATION & EVENT LISTENERS
 // ==========================================
 let appInitialized = false;
 
@@ -1934,25 +1310,14 @@ function initApp() {
   if (appInitialized) return;
   appInitialized = true;
 
-  incrementSessionOnLoad();
-
-  // Periodic Time-on-Task tracker (every 5 seconds)
-  setInterval(() => {
-    flushActiveTimeOnTask();
-    if (currentScreen === 7) {
-      const kpiTime = document.getElementById('la-kpi-total-time');
-      const kpiTimeBreak = document.getElementById('la-kpi-time-breakdown');
-      const tM = analyticsData.timeOnTask.materi || 0;
-      const tS = analyticsData.timeOnTask.simulasi || 0;
-      const tK = analyticsData.timeOnTask.kuis || 0;
-      if (kpiTime) kpiTime.textContent = formatDuration(tM + tS + tK);
-      if (kpiTimeBreak) {
-        kpiTimeBreak.textContent = `Materi: ${formatDuration(tM)} · Simulasi: ${formatDuration(tS)} · Kuis: ${formatDuration(tK)}`;
-      }
-    }
-  }, 5000);
-
-  window.addEventListener('beforeunload', flushActiveTimeOnTask);
+  const savedStudentCode = analytics.restoreStudentId();
+  const studentCodeInput = document.getElementById('student-id-input');
+  if (studentCodeInput && savedStudentCode) studentCodeInput.value = savedStudentCode;
+  const analyticsStatus = document.getElementById('analytics-connection-status');
+  if (analyticsStatus && analytics.isConfigured) {
+    analyticsStatus.textContent = 'Status pencatatan: URL Google Apps Script terpasang. Masukkan kode peserta untuk memulai sesi.';
+    analyticsStatus.className = 'mt-2 text-[11px] text-emerald-300';
+  }
 
   // Navigation buttons with data-nav-target
   document.querySelectorAll('[data-nav-target]').forEach((el) => {
@@ -1976,8 +1341,29 @@ function initApp() {
   const startBtn = document.getElementById('hero-start-btn');
   if (startBtn) {
     startBtn.onclick = () => {
-      soundFX.playSuccess();
-      navigateTo(2);
+      const codeInput = document.getElementById('student-id-input');
+      const errorBox = document.getElementById('student-id-error');
+      const studentCode = codeInput?.value || '';
+      try {
+        analytics.startSession(studentCode);
+        if (errorBox) errorBox.classList.add('hidden');
+        if (codeInput) codeInput.value = analytics.studentId;
+        const status = document.getElementById('analytics-connection-status');
+        if (status) {
+          status.textContent = analytics.isConfigured
+            ? 'Status pencatatan: URL Google Apps Script terpasang. Verifikasi penerimaan data pada sheet Log Aktivitas.'
+            : 'Status pencatatan: tersimpan lokal pada browser. Tambahkan URL Apps Script untuk mengirim ke Google Sheets.';
+          status.className = analytics.isConfigured ? 'mt-2 text-[11px] text-emerald-300' : 'mt-2 text-[11px] text-amber-300';
+        }
+        soundFX.playSuccess();
+        navigateTo(2);
+      } catch (error) {
+        if (errorBox) {
+          errorBox.textContent = error.message;
+          errorBox.classList.remove('hidden');
+        }
+        codeInput?.focus();
+      }
     };
   }
 
@@ -2012,7 +1398,7 @@ function initApp() {
   const resetModuleBtn = document.getElementById('reset-module-btn');
   if (resetModuleBtn) {
     resetModuleBtn.onclick = () => {
-      if (window.confirm('Reset progres navigasi dan mulai ulang modul pembelajaran Bubble Sort?')) {
+      if (window.confirm('Reset seluruh progres dan mulai ulang modul pembelajaran Bubble Sort?')) {
         resetAll();
       }
     };
@@ -2033,8 +1419,6 @@ function initApp() {
       pausePass1Demo();
       if (demoStepIdx < pass1Steps.length - 1) {
         demoStepIdx++;
-        analyticsData.demoInteractions++;
-        saveAnalyticsData(analyticsData);
         const current = pass1Steps[demoStepIdx];
         if (current.action === 'swap') soundFX.playSwap();
         else if (current.action === 'pass_done') soundFX.playSuccess();
@@ -2046,7 +1430,9 @@ function initApp() {
 
   const demoResetBtn = document.getElementById('demo-reset-btn');
   if (demoResetBtn) {
-    demoResetBtn.onclick = () => resetPass1Demo();
+    demoResetBtn.onclick = () => {
+      resetPass1Demo();
+    };
   }
 
   // Speed buttons
@@ -2106,20 +1492,11 @@ function initApp() {
       const input = document.getElementById('reflection-input');
       if (!input || !input.value.trim()) return;
 
-      const text = input.value.trim();
-      const nowStr = new Date().toLocaleString('id-ID', {
-        day: '2-digit',
-        month: 'short',
-        hour: '2-digit',
-        minute: '2-digit',
-      });
-      analyticsData.reflections.push({ timestamp: nowStr, text });
-      saveAnalyticsData(analyticsData);
-
       soundFX.playSuccess();
+      analytics.track('reflection_submitted', { characterCount: input.value.trim().length });
       const successBox = document.getElementById('reflection-success-box');
       const quote = document.getElementById('reflection-saved-quote');
-      if (quote) quote.textContent = `"${text}"`;
+      if (quote) quote.textContent = `"${input.value.trim()}"`;
       if (successBox) successBox.classList.remove('hidden');
       reflectionForm.classList.add('hidden');
     };
@@ -2138,18 +1515,11 @@ function initApp() {
   });
 
   // Modal dialog close buttons
-  const modalCloseAnalytics = document.getElementById('modal-close-analytics-btn');
-  if (modalCloseAnalytics) {
-    modalCloseAnalytics.onclick = () => {
-      document.getElementById('modal-completion')?.classList.add('hidden');
-      navigateTo(7);
-    };
-  }
-
   const modalCloseMenu = document.getElementById('modal-close-menu-btn');
   if (modalCloseMenu) {
     modalCloseMenu.onclick = () => {
-      document.getElementById('modal-completion')?.classList.add('hidden');
+      const modal = document.getElementById('modal-completion');
+      if (modal) modal.classList.add('hidden');
       navigateTo(2);
     };
   }
@@ -2157,39 +1527,13 @@ function initApp() {
   const modalCloseHome = document.getElementById('modal-close-home-btn');
   if (modalCloseHome) {
     modalCloseHome.onclick = () => {
-      document.getElementById('modal-completion')?.classList.add('hidden');
+      const modal = document.getElementById('modal-completion');
+      if (modal) modal.classList.add('hidden');
       navigateTo(1);
     };
   }
 
-  // Learning Analytics Dashboard Toolbar Controls
-  const laSeedBtn = document.getElementById('la-seed-demo-btn');
-  if (laSeedBtn) {
-    laSeedBtn.onclick = () => loadDemoAnalyticsPreset();
-  }
-
-  const laExportBtn = document.getElementById('la-export-json-btn');
-  if (laExportBtn) {
-    laExportBtn.onclick = () => exportAnalyticsJSON();
-  }
-
-  const laResetBtn = document.getElementById('la-reset-btn');
-  if (laResetBtn) {
-    laResetBtn.onclick = () => {
-      if (window.confirm('Hapus semua riwayat Learning Analytics yang tersimpan di browser ini?')) {
-        analyticsData = createDefaultAnalyticsState();
-        visitedScreens.clear();
-        visitedScreens.add(1);
-        visitedScreens.add(7);
-        saveAnalyticsData(analyticsData);
-        updateMenuBadges();
-        renderAnalyticsDashboard();
-        soundFX.playBubble(350);
-      }
-    };
-  }
-
-  // Initialize Hero, Demo, Simulation, Quiz, and Badges
+  // Initialize Hero, Demo, Simulation, and Quiz
   startHeroDemo();
   renderDemoBars();
   renderSimBars();
@@ -2197,12 +1541,14 @@ function initApp() {
   updateMenuBadges();
 }
 
+// Safely execute initApp in all deployment environments
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', initApp);
 } else {
   initApp();
 }
 
+// Global safety fallback for window load
 window.addEventListener('load', () => {
   if (!appInitialized) {
     initApp();
